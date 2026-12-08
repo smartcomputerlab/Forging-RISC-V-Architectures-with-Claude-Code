@@ -1,0 +1,96 @@
+   [A] /root/.claude/uploads/152f6f7a-6068-5ce8-8c59-ee9fed83d631/5b13f5e6-icesugar_pro_micropython.bin: image 199624 bytes, checksum 3cdbec56 (ok), load 80000000
+   [B] icesugar_pro_lora_receiver.bin: image 199624 bytes, checksum 503d56ec (ok), load 80000000
+A| 
+B| 
+A| MicroPython 1.24.1 on the iCESugar-Pro (RV32IMF (Chisel, 5-stage pipeline, FPU)), heap 1024 KiB in the SDRAM
+B| MicroPython 1.24.1 on the iCESugar-Pro (RV32IMF (Chisel, 5-stage pipeline, FPU)), heap 1024 KiB in the SDRAM
+B| LoRa receiver: T, RH, light of the station "smartcomputerlab" (32-byte packets "<i16s3f", AES-128 ECB) on the LCD and here; Ctrl-C for the REPL
+B| LoRa: SX127x found, receiving on 433.0 MHz SF7 125 kHz CR 4/5 sync 0x12
+A| SHT40 + MAX44009 every 10 s on the LCD, here and by LoRa (32-byte packets, AES-128); Ctrl-C for the REPL
+A| LoRa: SX1278 found, 433.0 MHz SF7 125 kHz CR 4/5 sync 0x12 +17 dBm; packets "<i16s3f" (n, smartcomputerlab, lux, T, RH), AES-128 ECB
+   [air <- A] packet sent, 32 bytes: 8b d7 dd 00 d1 f2 f4 07 d5 68 46 05 21 62 a9 ea b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #1  0:00:00  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: 8bd7dd00d1f2f407d56846052162a9eab94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+B| #1  T = 23.45 C  RH = 56.70 %  L = 311.04 lx  RSSI -71 dBm  SNR 0.0 dB
+   [test -> B] injected packet: 0c 05 b3 0a 0a ec ba 5f 6b b2 cb bf b7 df 79 09 c9 28 1c d5 72 e4 d1 1a 4a 78 e4 4a 78 e1 63 5d
+   [air -> B] 32 bytes
+B| LoRa: refused, wrong key (32 bytes, RSSI -71 dBm  SNR 0.0 dB): 0c05b30a0aecba5f6bb2cbbfb7df7909c9281cd572e4d11a4a78e44a78e1635d
+   [test -> B] injected packet: 8b d7 dd 00 d1 f2 f4 07 d5 68 46 05 21 62 a9 ea b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes (CRC error)
+B| LoRa: CRC error
+   [B] LCD 160x80 (window x 1..160, y 26..105) -> test/t_crc.ppm
+   [air <- A] packet sent, 32 bytes: 94 ae 9d 8e 84 65 6c fd 5e 3c e2 a0 4b 09 f0 5d b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #2  0:00:10  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: 94ae9d8e84656cfd5e3ce2a04b09f05db94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+B| #2  T = 23.45 C  RH = 56.70 %  L = 311.04 lx  RSSI -71 dBm  SNR 0.0 dB
+   [test -> B] injected packet: 8b d7 dd 00 d1 f2 f4 07 d5 68 46 05 21 62 a9 ea b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+B| #1  T = 23.45 C  RH = 56.70 %  L = 311.04 lx  RSSI -71 dBm  SNR 0.0 dB  (sender restarted)
+   [test -> B] injected packet: 00 00 00 00 00 00 00 00 00 00 00 00
+   [air -> B] 12 bytes
+B| LoRa: refused, 12 bytes, not 32 (12 bytes, RSSI -71 dBm  SNR 0.0 dB): 000000000000000000000000
+   [B] LCD 160x80 (window x 1..160, y 26..105) -> test/t_size.ppm
+   [air <- A] packet sent, 32 bytes: d5 c5 1a 49 34 e4 96 a2 76 c7 ed 86 2c b6 16 f0 b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #3  0:00:20  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: d5c51a4934e496a276c7ed862cb616f0b94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+B| #3  T = 23.45 C  RH = 56.70 %  L = 311.04 lx  RSSI -71 dBm  SNR 0.0 dB  (1 lost)
+   [test -> B] injected packet: 56 b3 cb 88 a0 e1 15 51 51 69 b5 b6 d4 c7 52 f7 f4 35 66 76 89 fd 51 bc 71 35 f1 df 1b f3 2b 44
+   [air -> B] 32 bytes
+B| #10  T = --.-- C  RH = 61.25 %  L = 1234.50 lx  RSSI -71 dBm  SNR 0.0 dB  (6 lost)
+   [B] LCD 160x80 (window x 1..160, y 26..105) -> test/t_nan.ppm
+   [air <- A] packet sent, 32 bytes: 33 06 29 1b 69 a4 8a fa ec ff 2c b1 a4 2a 33 a5 b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #4  0:00:30  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: 3306291b69a48afaecff2cb1a42a33a5b94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+B| LoRa: refused, old #4 (32 bytes, RSSI -71 dBm  SNR 0.0 dB): 3306291b69a48afaecff2cb1a42a33a5b94bb6ad782dfa960850b734fff1bd56
+A| Traceback (most recent call last):
+A|   File "app", in run
+A| KeyboardInterrupt: 
+A| MicroPython v1.24.1 on 2026-12-05; iCESugar-Pro with RV32IMF (Chisel, 5-stage pipeline, FPU)
+A| Type "help()" for more information.
+B| LoRa: no packet for 30 s
+   [B] LCD 160x80 (window x 1..160, y 26..105) -> test/t_late.ppm
+A| >>> 
+A| soft reset
+A| 
+A| MicroPython 1.24.1 on the iCESugar-Pro (RV32IMF (Chisel, 5-stage pipeline, FPU)), heap 1024 KiB in the SDRAM
+A| SHT40 + MAX44009 every 10 s on the LCD, here and by LoRa (32-byte packets, AES-128); Ctrl-C for the REPL
+A| LoRa: SX1278 found, 433.0 MHz SF7 125 kHz CR 4/5 sync 0x12 +17 dBm; packets "<i16s3f" (n, smartcomputerlab, lux, T, RH), AES-128 ECB
+   [air <- A] packet sent, 32 bytes: 8b d7 dd 00 d1 f2 f4 07 d5 68 46 05 21 62 a9 ea b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #1  0:00:00  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: 8bd7dd00d1f2f407d56846052162a9eab94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+B| #1  T = 23.45 C  RH = 56.70 %  L = 311.04 lx  RSSI -71 dBm  SNR 0.0 dB  (sender restarted)
+   [B] LCD 160x80 (window x 1..160, y 26..105) -> test/t_restart.ppm
+   [test] B: SX1278 unplugged
+B| LoRa: no SX1278 found (check P2)
+   [B] LCD 160x80 (window x 1..160, y 26..105) -> test/t_nosx.ppm
+   [air <- A] packet sent, 32 bytes: 94 ae 9d 8e 84 65 6c fd 5e 3c e2 a0 4b 09 f0 5d b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #2  0:00:10  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: 94ae9d8e84656cfd5e3ce2a04b09f05db94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+   [test] B: SX1278 plugged in again (power-on reset)
+B| LoRa: SX1278 back, receiving
+   [air <- A] packet sent, 32 bytes: d5 c5 1a 49 34 e4 96 a2 76 c7 ed 86 2c b6 16 f0 b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #3  0:00:20  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: d5c51a4934e496a276c7ed862cb616f0b94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+B| #3  T = 23.45 C  RH = 56.70 %  L = 311.04 lx  RSSI -71 dBm  SNR 0.0 dB  (1 lost)
+   [B] LCD 160x80 (window x 1..160, y 26..105) -> test/t_back.ppm
+B| Traceback (most recent call last):
+B|   File "app", in run
+B| KeyboardInterrupt: 
+B| MicroPython v1.24.1 on 2026-12-05; iCESugar-Pro with RV32IMF (Chisel, 5-stage pipeline, FPU)
+B| Type "help()" for more information.
+   [air <- A] packet sent, 32 bytes: 33 06 29 1b 69 a4 8a fa ec ff 2c b1 a4 2a 33 a5 b9 4b b6 ad 78 2d fa 96 08 50 b7 34 ff f1 bd 56
+   [air -> B] 32 bytes
+A| #4  0:00:30  T = 23.45 C  RH = 56.70 %  L = 311.04 lx
+A|     LoRa: 3306291b69a48afaecff2cb1a42a33a5b94bb6ad782dfa960850b734fff1bd56  (sent in 73 ms)
+B| >>> print(app.got, app.lost, app.bad, app.last)
+B| 7 8 3 3
+   [A] end: 100.0 s simulated, LED 2
+B| >>> 
+   [B] end: 100.0 s simulated, LED 2

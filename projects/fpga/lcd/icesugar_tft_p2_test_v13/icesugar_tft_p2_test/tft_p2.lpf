@@ -1,0 +1,20 @@
+# CONDITIONAL mapping: TFT J2 pins 1..6 on TOP row of P2 leftmost six columns.
+# TFT J2 1 CS -> P2 upper col1 E2
+# TFT J2 2 MOSI -> P2 upper col2 D1
+# TFT J2 4 CLK -> P2 upper col4 B1
+# TFT J2 11 RS -> P2 lower col2 D2
+# J2 5/8 GND and 6/7 3V3 must align physically. VERIFY FIRST.
+LOCATE COMP "tft_cs" SITE "E2";
+LOCATE COMP "tft_mosi" SITE "D1";
+LOCATE COMP "tft_sclk" SITE "B1";
+LOCATE COMP "tft_rs" SITE "D2";
+IOBUF PORT "tft_cs" IO_TYPE=LVCMOS33;
+IOBUF PORT "tft_mosi" IO_TYPE=LVCMOS33;
+IOBUF PORT "tft_sclk" IO_TYPE=LVCMOS33;
+IOBUF PORT "tft_rs" IO_TYPE=LVCMOS33;
+# REQUIRED: add LOCATE COMP "clk_25m" SITE "<VERIFIED_CLOCK_PACKAGE_PIN>";
+
+# iCESugar-Pro v1.3: 25 MHz oscillator
+LOCATE COMP "clk_25m" SITE "P6";
+IOBUF PORT "clk_25m" IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk_25m" 25 MHz;

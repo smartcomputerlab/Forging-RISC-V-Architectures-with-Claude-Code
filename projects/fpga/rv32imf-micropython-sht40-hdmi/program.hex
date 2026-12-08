@@ -1,0 +1,33 @@
+# Stage 9 demo program at 0x80000000: single-precision dot product with FLW/FMADD.S, then FDIV, FSQRT, FCVT, FMUL,
+# FLT, FCLASS, FMAX, FSGNJN, FMV.X.W and the fflags CSR (data at 0x80010000, dynamic rounding: frm = RNE)
+80010537   # 0x00: lui    x10, 0x80010       # x10 = 0x80010000: data base
+00052583   # 0x04: lw     x11, 0(x10)        # n = 4
+00450613   # 0x08: addi   x12, x10, 4        # pa = &a[0]
+01450693   # 0x0c: addi   x13, x10, 20       # pb = &b[0]
+f0000053   # 0x10: fmv.w.x f0, x0           # acc = +0.0
+00062087   # 0x14: flw    f1, 0(x12)        # loop (0x14): f1 = *pa
+0006a107   # 0x18: flw    f2, 0(x13)        # f2 = *pb
+0020f043   # 0x1c: fmadd.s f0, f1, f2, f0   # acc += a[i] * b[i], fused (29 cycles on the FPU)
+00460613   # 0x20: addi   x12, x12, 4
+00468693   # 0x24: addi   x13, x13, 4
+fff58593   # 0x28: addi   x11, x11, -1
+fe0594e3   # 0x2c: bne    x11, x0, loop      # 4 iterations
+02052227   # 0x30: fsw    f0, 36(x10)       # dot product -5.0 (0xc0a00000) at 0x80010024
+02452187   # 0x34: flw    f3, 36(x10)       # read it back
+00300713   # 0x38: addi   x14, x0, 3
+d0077253   # 0x3c: fcvt.s.w f4, x14         # 3.0 (4 cycles)
+184072d3   # 0x40: fdiv.s f5, f0, f4        # -5 / 3 = -1.6666666 (0xbfd55555), inexact (31 cycles)
+58017353   # 0x44: fsqrt.s f6, f2           # sqrt(8) = 2.828427 (0x403504f3), inexact (31 cycles)
+c002f7d3   # 0x48: fcvt.w.s x15, f5         # round to nearest: -2
+c0029853   # 0x4c: fcvt.w.s x16, f5, rtz    # round towards zero: -1
+1042f3d3   # 0x50: fmul.s f7, f5, f4        # -1.6666666 * 3 = -5.0 after rounding
+a04298d3   # 0x54: flt.s  x17, f5, f4       # 1 (single cycle)
+e0029953   # 0x58: fclass.s x18, f5         # 0x002: negative normal
+28429453   # 0x5c: fmax.s f8, f5, f4        # 3.0
+204214d3   # 0x60: fsgnjn.s f9, f4, f4      # -3.0 (fneg.s)
+e00309d3   # 0x64: fmv.x.w x19, f6          # x19 = 0x403504f3 (raw bits)
+00102a73   # 0x68: csrrs  x20, fflags, x0    # 0x01: NX (inexact) so far
+0801f553   # 0x6c: fsub.s f10, f3, f0       # -5 - (-5) = +0.0, exact
+18a275d3   # 0x70: fdiv.s f11, f4, f10      # 3 / +0 = +inf, divide by zero (2 cycles)
+00102af3   # 0x74: csrrs  x21, fflags, x0    # 0x09: NX | DZ
+0000006f   # 0x78: jal    x0, 0              # halt: jump to itself

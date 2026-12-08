@@ -1,0 +1,195 @@
+"""The signal pins of the iCESugar-Pro extension headers P2 to P6, from Muse Lab's pin map
+(doc/iCESugar-pro-pinmap.png in github.com/wuxx/icesugar-pro), and the PMOD-shaped spots on them.
+
+Each header is 2 x 15. The board is seen as in the pin map picture (HDMI socket at the top). Position 1 to 15 runs
+along the header: for P2, P3, P5 and P6 the column counted from the left; for P4 the row counted from the top.
+Row A is the row (P4: the column) the pin map lists first, B the other one. Positions holding GND, 3V3 or 5V are left
+out. Ball R8 (P4) is the configuration flash's chip select: it is never driven.
+
+For the PMOD-LCD 0.96 inch module, only P3 is used (LCD_SPOTS); the SHT40 sensor uses P5 columns 3 and 4, row A
+(P2 columns 1 and 2, row A: UART1 to the ESP32, as in the FreeRTOS throw-wifi project). Run `python3 tools/headers.py` to regenerate src/main/scala/rv32i/Headers.scala, fpga/icesugar_pro.lpf and
+fpga/allpintest.lpf from these tables.
+"""
+
+# header -> {row: [(position, ball), ...]}
+HEADERS = {
+    "P2": {"A": [(1, "F2"), (2, "D1"), (3, "C1"), (4, "B1"), (7, "B3"), (9, "B4"), (10, "B5"), (11, "B6"), (12, "B7"), (13, "B8")],
+           "B": [(1, "E1"), (2, "C2"), (3, "B2"), (4, "A2"), (7, "A3"), (9, "A4"), (10, "A5"), (11, "A6"), (12, "A7"), (13, "A8")]},
+    "P3": {"A": [(1, "P7"), (2, "R6"), (3, "T4"), (4, "T3"), (7, "T2"), (9, "R1"), (10, "P1"), (11, "N1"), (12, "M1"), (13, "K1")],
+           "B": [(1, "T6"), (2, "R5"), (3, "R4"), (4, "R3"), (7, "R2"), (9, "P2"), (10, "N3"), (11, "M2"), (12, "L2"), (13, "G2")]},
+    "P4": {"A": [(3, "R7"), (4, "D5"), (5, "D4"), (6, "E4"), (7, "F4"), (9, "G4"), (12, "K4"), (13, "H3"), (14, "K3")],
+           "B": [(3, "R8"), (4, "C4"), (5, "C3"), (6, "E3"), (7, "F3"), (9, "G3"), (12, "J4"), (13, "J3"), (14, "J2")]},
+    "P5": {"A": [(3, "D6"), (4, "D7"), (5, "D8"), (6, "D9"), (7, "D10"), (9, "D11"), (12, "D12"), (13, "D13"), (14, "E12"), (15, "E14")],
+           "B": [(3, "C5"), (4, "C6"), (5, "C7"), (6, "C8"), (7, "C9"), (9, "C10"), (12, "C11"), (13, "C12"), (14, "C13"), (15, "E13")]},
+    "P6": {"A": [(3, "F14"), (4, "G14"), (5, "H14"), (6, "J14"), (7, "K14"), (9, "L14"), (12, "M12"), (13, "N13"), (14, "N12"), (15, "P11")],
+           "B": [(3, "F13"), (4, "G13"), (5, "H13"), (6, "J13"), (7, "K13"), (9, "L13"), (12, "M13"), (13, "P14"), (14, "P13"), (15, "P12")]},
+}
+
+# PMOD-shaped spots: 4 signal positions next to a GND + 3V3 pair, on both rows. Given as the positions q1, q2, q3, q4
+# along the row (q4 is next to GND). (P4's second spot is not usable: one of its positions is NC.)
+SPOTS = [
+    ("P2", "left",   (1, 2, 3, 4)),
+    ("P2", "right",  (10, 11, 12, 13)),
+    ("P3", "left",   (1, 2, 3, 4)),
+    ("P3", "right",  (10, 11, 12, 13)),
+    ("P4", "top",    (6, 5, 4, 3)),
+    ("P5", "left",   (6, 5, 4, 3)),
+    ("P5", "right",  (15, 14, 13, 12)),
+    ("P6", "left",   (6, 5, 4, 3)),
+    ("P6", "right",  (15, 14, 13, 12)),
+]
+
+
+def ball(header, row, pos):
+    return dict(HEADERS[header][row])[pos]
+
+
+def spot_pins(spot):
+    """The six driven balls of a spot: p1, p2, p4 on row A and p12, p11, p9 (facing them) on row B."""
+    h, _, (q1, q2, q3, q4) = spot
+    return [ball(h, "A", q1), ball(h, "A", q2), ball(h, "A", q4), ball(h, "B", q1), ball(h, "B", q2), ball(h, "B", q4)]
+
+
+def all_pins():
+    """(header, row, position, ball) for every signal pin, header by header, row A then B."""
+    return [(h, r, p, b) for h in HEADERS for r in ("A", "B") for p, b in HEADERS[h][r]]
+
+
+NOT_DRIVEN = {"R8"}          # SPI flash chip select (SN/CSN): leave it alone
+
+# The PMOD-LCD 0.96 inch v1.0 goes on P3: its two spots
+LCD_SPOTS = [SPOTS[2], SPOTS[3]]
+
+
+def lcd_spot_pins(spot):
+    """The eight balls of a spot for the 0.96-inch module: row A q1..q4, then row B q1..q4."""
+    h, _, qs = spot
+    return [ball(h, "A", q) for q in qs] + [ball(h, "B", q) for q in qs]
+
+
+def lcd_placements():
+    """(spot index in LCD_SPOTS, swap, name). swap 0: the module's signal row (CS, SDA, DC, SCK) on row A."""
+    return [(k, w, "%s %s, CS row %s" % (sp[0], sp[1], "AB"[w])) for k, sp in enumerate(LCD_SPOTS) for w in (0, 1)]
+
+
+def placements():
+    """(spot index, swap, name) for every usable placement of the LCD module. swap 0: module pin-1 row on row A."""
+    out = []
+    for k, sp in enumerate(SPOTS):
+        pins = spot_pins(sp)
+        for swap in (0, 1):
+            sck = pins[2] if swap == 0 else pins[5]
+            cs = pins[0] if swap == 0 else pins[3]
+            if sck in NOT_DRIVEN or cs in NOT_DRIVEN:
+                continue
+            out.append((k, swap, "%s %s, pin 1 on row %s" % (sp[0], sp[1], "AB"[swap])))
+    return out
+
+
+def where(h, r, p):
+    if h == "P4":
+        return "P4 row %d from the top, %s column" % (p, "left" if r == "A" else "right")
+    return "%s column %d from the left, row %s" % (h, p, r)
+
+
+BASE_LPF = """# iCESugar-Pro v1.3 (Lattice ECP5 LFE5U-25F-6BG256C). Generated by tools/headers.py.
+LOCATE COMP "clk_i"   SITE "P6";     # 25 MHz oscillator
+IOBUF  PORT "clk_i"   IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk_i" 25 MHZ;
+LOCATE COMP "led_r"   SITE "B11";    # RGB LED red, active-high
+IOBUF  PORT "led_r"   IO_TYPE=LVCMOS33;
+LOCATE COMP "led_g"   SITE "A11";    # RGB LED green
+IOBUF  PORT "led_g"   IO_TYPE=LVCMOS33;
+LOCATE COMP "led_b"   SITE "A12";    # RGB LED blue
+IOBUF  PORT "led_b"   IO_TYPE=LVCMOS33;
+LOCATE COMP "uart_tx" SITE "B9";     # FPGA TX -> iCELink USB serial RX
+IOBUF  PORT "uart_tx" IO_TYPE=LVCMOS33;
+LOCATE COMP "uart_rx" SITE "A9";     # FPGA RX <- iCELink USB serial TX
+IOBUF  PORT "uart_rx" IO_TYPE=LVCMOS33 PULLMODE=UP;
+"""
+
+
+def lpf(entries, title):
+    out = [BASE_LPF, "\n# " + title + "\n"]
+    for b, note in entries:
+        out.append('LOCATE COMP "io_%s" SITE "%s";   # %s\n' % (b, b, note))
+        out.append('IOBUF  PORT "io_%s" IO_TYPE=LVCMOS33;\n' % b)
+    return "".join(out)
+
+
+def generate():
+    import os
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    # LCD design: the eight pins of each P3 spot
+    lcd = []
+    for sp in LCD_SPOTS:
+        for b, role in zip(lcd_spot_pins(sp), ("A q1", "A q2", "A q3", "A q4", "B q1", "B q2", "B q3", "B q4")):
+            lcd.append((b, "%s %s, row %s" % (sp[0], sp[1], role)))
+    i2c = ('\n# I2C to the SHT40 sensor: P5 left spot, row A (GND on column 2, 3V3 on column 1). Open drain (BB buffers\n'
+           '# in the design), with the FPGA pull-ups on: the sensor board normally has its own 10 kOhm pull-ups as well.\n'
+           '# Slow slew rate and the lowest drive (4 mA): gentler falling edges, less ringing on long wires.\n'
+           
+           'LOCATE COMP "i2c_scl" SITE "%s";   # P5 column 3, row A: SCL\n'
+           'IOBUF  PORT "i2c_scl" IO_TYPE=LVCMOS33 PULLMODE=UP SLEWRATE=SLOW DRIVE=4;\n'
+           'LOCATE COMP "i2c_sda" SITE "%s";   # P5 column 4, row A: SDA\n'
+           'IOBUF  PORT "i2c_sda" IO_TYPE=LVCMOS33 PULLMODE=UP SLEWRATE=SLOW DRIVE=4;\n') % (ball("P5", "A", 3), ball("P5", "A", 4))
+    # the on-board SDRAM (IS42S16160B) and SPI flash (W25Q256JV): balls from LiteX's board file for the iCESugar-Pro
+    # (litex_boards/platforms/muselab_icesugar_pro.py)
+    sd = "\n# SDRAM IS42S16160B (32 MiB) on the core board; its clock is the system clock inverted (ODDRX1F)\n"
+    sd += 'LOCATE COMP "sdram_clk" SITE "R15";\nIOBUF  PORT "sdram_clk" IO_TYPE=LVCMOS33 SLEWRATE=FAST;\n'
+    groups = [("sdram_a", "H15 B13 B12 J16 J15 R12 K16 R13 T13 K15 A13 R14 T14"),
+              ("sdram_dq", "F16 E15 F15 D14 E16 C15 D16 B15 R16 P16 P15 N16 N14 M16 M15 L15"),
+              ("sdram_ba", "G15 B14"), ("sdram_dm", "C16 T15")]
+    for name, balls in groups:
+        for k, b in enumerate(balls.split()):
+            port = "%s_%d" % (name, k) if name == "sdram_dq" else "%s[%d]" % (name, k)
+            sd += 'LOCATE COMP "%s" SITE "%s";\nIOBUF  PORT "%s" IO_TYPE=LVCMOS33 SLEWRATE=FAST;\n' % (port, b, port)
+    for port, b in [("sdram_we_n", "A15"), ("sdram_ras_n", "B16"), ("sdram_cas_n", "G16"), ("sdram_cs_n", "A14"),
+                    ("sdram_cke", "L16")]:
+        sd += 'LOCATE COMP "%s" SITE "%s";\nIOBUF  PORT "%s" IO_TYPE=LVCMOS33 SLEWRATE=FAST;\n' % (port, b, port)
+    sd += ("\n# SPI flash W25Q256JV (the configuration flash; MicroPython's image at 1 MiB); its clock goes out through\n"
+           "# USRMCLK (the configuration clock pin)\n"
+           'LOCATE COMP "flash_cs_n" SITE "N8";\nIOBUF  PORT "flash_cs_n" IO_TYPE=LVCMOS33;\n'
+           'LOCATE COMP "flash_mosi" SITE "T8";\nIOBUF  PORT "flash_mosi" IO_TYPE=LVCMOS33;\n'
+           'LOCATE COMP "flash_miso" SITE "T7";\nIOBUF  PORT "flash_miso" IO_TYPE=LVCMOS33 PULLMODE=UP;\n')
+    i2c += sd
+    i2c += ('\n# UART1 to the ESP32 (WiFi access point and web page of the throw): P2 left spot, row A. Connect GND\n'
+            '# too (P2 column 5).\n'
+            'LOCATE COMP "esp_tx" SITE "%s";   # P2 column 1, row A: FPGA TX -> ESP32-C3 GPIO1 (ESP32 GPIO16, RX2)\n'
+            'IOBUF  PORT "esp_tx" IO_TYPE=LVCMOS33;\n'
+            'LOCATE COMP "esp_rx" SITE "%s";   # P2 column 2, row A: FPGA RX <- ESP32-C3 GPIO0 (ESP32 GPIO17, TX2)\n'
+            'IOBUF  PORT "esp_rx" IO_TYPE=LVCMOS33 PULLMODE=UP;\n') % (ball("P2", "A", 1), ball("P2", "A", 2))
+    open(os.path.join(root, "fpga", "icesugar_pro.lpf"), "w").write(
+        lpf(lcd, "PMOD-LCD 0.96 inch on P3: both spots, both rows (see src/main/scala/rv32i/Lcd.scala)") + i2c)
+    allp = [(b, where(h, r, p)) for h, r, p, b in all_pins() if b not in NOT_DRIVEN]
+    open(os.path.join(root, "fpga", "allpintest.lpf"), "w").write(
+        lpf(allp, "All signal pins of P2 to P6 (AllPinTest)"))
+    q = lambda x: '"%s"' % x
+    sc = ["package rv32i", "",
+          "/** The extension headers of the iCESugar-Pro. Generated by tools/headers.py from Muse Lab's pin map: do not edit. */",
+          "object Headers {",
+          "  /** The LCD's spots on P3: name and the eight balls, row A q1..q4 then row B q1..q4 (q4 next to GND). */",
+          "  val lcdSpots: Seq[(String, Seq[String])] = Seq("]
+    sc.append(",\n".join("    (%s, Seq(%s))" % (q(sp[0] + " " + sp[1]), ", ".join(q(b) for b in lcd_spot_pins(sp))) for sp in LCD_SPOTS))
+    sc.append("  )")
+    sc.append("  /** LCD placements: (spot index, swap, description); swap 0: the module's signal row on row A. */")
+    sc.append("  val placements: Seq[(Int, Int, String)] = Seq(")
+    sc.append(",\n".join("    (%d, %d, %s)" % (k, w, q(n)) for k, w, n in lcd_placements()))
+    sc.append("  )")
+    sc.append("  /** Every driven signal pin of P2 to P6: (ball, where it is). */")
+    sc.append("  val allPins: Seq[(String, String)] = Seq(")
+    sc.append(",\n".join("    (%s, %s)" % (q(b), q(w)) for b, w in allp))
+    sc.append("  )")
+    sc.append("}")
+    open(os.path.join(root, "src", "main", "scala", "rv32i", "Headers.scala"), "w").write("\n".join(sc) + "\n")
+    c = ["/* LCD placements on P3 (spot, row of the module's signals). Generated by tools/headers.py: do not edit. */",
+         "#define N_PLACE %d" % len(lcd_placements()),
+         "static const char * const pcPlaceName[ N_PLACE ] =", "{"]
+    c.append(",\n".join('    "%s"' % n for _, _, n in lcd_placements()))
+    c.append("};")
+    pass  # (placements.h: only for the FreeRTOS projects)
+    return len(lcd_placements()), len(lcd), len(allp)
+
+
+if __name__ == "__main__":
+    print("%d placements, %d LCD pins, %d pins in the full test" % generate())

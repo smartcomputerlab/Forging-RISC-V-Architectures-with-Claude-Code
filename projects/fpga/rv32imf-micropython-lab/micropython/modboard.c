@@ -1,0 +1,355 @@
+// The "board" module: the iCESugar-Pro hardware for MicroPython (LED, time, I2C, the PMOD-LCD 0.96 inch, the USB
+// terminal byte by byte, UART1 on P2).
+// The drivers are those of the FreeRTOS projects (same registers, same timing), with busy waits on mtime.
+#include <stdint.h>
+#include <string.h>
+#include "py/runtime.h"
+#include "py/objstr.h"
+#include "py/mperrno.h"
+#include "mphalport.h"
+#include "font8x16.h"
+
+#define IO(o)        (*(volatile uint32_t *)(0x10000000UL + (o)))
+#define LED          IO(0x00)
+#define UART_STATUS  IO(0x08)
+#define UART_RX      IO(0x0c)
+#define LCD_TX       IO(0x10)              // bit 8: DC (1 = data), bits 7:0: the byte
+#define LCD_CTRL     IO(0x14)              // bit 0: CS, bit 1: RESET, bits 3:2: placement
+#define LCD_STATUS   IO(0x18)              // bit 0: can take a byte, bit 1: idle
+#define I2C          IO(0x1c)              // write: bit 0 SCL, bit 1 SDA (1 = released); read bits 3:2: the pins
+#define UART_TX      IO(0x04)
+#define UART1_TX     IO(0x2c)              // to the ESP32 (P2 column 1, row A), 115200 baud
+#define UART1_STATUS IO(0x30)              // bit 0: transmitter ready, bit 1: a byte is waiting, bit 2: one was lost
+#define UART1_RX     IO(0x34)              // the oldest byte of the 256-byte receive FIFO (P2 column 2, row A)
+
+static inline uint32_t cycles(void) { uint32_t c; __asm volatile ("csrr %0, mcycle" : "=r" (c)); return c; }
+
+// ---------------------------------------------------------------------------------------------------- time
+
+// Bytes typed while sleep_ms looked for Ctrl-C: kept here, read first by usb_read and by the REPL
+// (mp_hal_stdin_rx_chr), so that nothing typed during a wait (e.g. the LCD's start) is lost.
+static uint8_t kept[256];
+static uint32_t kept_head, kept_tail;
+int board_kept_pop(void) {
+    if (kept_head == kept_tail) return -1;
+    return kept[kept_tail++ % sizeof(kept)];
+}
+
+void board_kept_push(int c) {
+    if (kept_head - kept_tail < sizeof(kept)) kept[kept_head++ % sizeof(kept)] = (uint8_t)c;
+}
+
+// Called by the bytecode VM every 64th jump or return (MICROPY_VM_HOOK_LOOP): Ctrl-C schedules KeyboardInterrupt
+// (raised by the VM right after), other bytes are kept for the REPL. So Ctrl-C stops any Python loop.
+void board_poll_ctrl_c(void) {
+    while (UART_STATUS & 2) {
+        uint32_t c = UART_RX & 0xff;
+        if (c == 3) {
+            kept_head = kept_tail;
+            mp_sched_keyboard_interrupt();
+            return;
+        }
+        board_kept_push(c);
+    }
+}
+
+// Waits n ms; Ctrl-C on the terminal raises KeyboardInterrupt.
+static void sleep_ms(uint32_t n) {
+    uint32_t t0 = MP_HAL_MTIME;
+    while (MP_HAL_MTIME - t0 < n * 1000u) {
+        if (UART_STATUS & 2) {
+            uint32_t c = UART_RX & 0xff;
+            if (c == 3) {
+                kept_head = kept_tail;
+                mp_raise_type(&mp_type_KeyboardInterrupt);
+            }
+            if (kept_head - kept_tail < sizeof(kept)) kept[kept_head++ % sizeof(kept)] = (uint8_t)c;
+        }
+    }
+}
+
+static mp_obj_t board_sleep_ms(mp_obj_t ms) { sleep_ms(mp_obj_get_int(ms)); return mp_const_none; }
+static MP_DEFINE_CONST_FUN_OBJ_1(board_sleep_ms_obj, board_sleep_ms);
+
+static mp_obj_t board_ticks_ms(void) { return MP_OBJ_NEW_SMALL_INT((MP_HAL_MTIME / 1000) & 0x3fffffff); }
+static MP_DEFINE_CONST_FUN_OBJ_0(board_ticks_ms_obj, board_ticks_ms);
+
+static mp_obj_t board_ticks_us(void) { return MP_OBJ_NEW_SMALL_INT(MP_HAL_MTIME & 0x3fffffff); }
+static MP_DEFINE_CONST_FUN_OBJ_0(board_ticks_us_obj, board_ticks_us);
+
+static mp_obj_t board_led(mp_obj_t v) { LED = mp_obj_get_int(v) & 7; return mp_const_none; }
+static MP_DEFINE_CONST_FUN_OBJ_1(board_led_obj, board_led);
+
+// ----------------------------------------------------------------------------------- I2C, bit by bit (23 kHz)
+
+#define I2C_HALF 500u                      // 20 us
+#define I2C_HOLD 50u                       // 2 us after SCL falls before SDA changes
+static uint32_t i2c_out = 3;
+static void i2c_wait(uint32_t n) { uint32_t t0 = cycles(); while (cycles() - t0 < n) { } }
+static void sda(int high) { i2c_out = high ? (i2c_out | 2) : (i2c_out & ~2u); I2C = i2c_out; }
+static void scl_low(void) { i2c_out &= ~1u; I2C = i2c_out; i2c_wait(I2C_HOLD); }
+static int scl_high(void) {
+    i2c_out |= 1; I2C = i2c_out;
+    uint32_t t0 = cycles();
+    while ((I2C & 4) == 0) { if (cycles() - t0 > 25000u) return 0; }   // clock stretching: up to 1 ms
+    return 1;
+}
+static int i2c_start(void) {
+    sda(1); if (!scl_high()) return 0;
+    i2c_wait(I2C_HALF);
+    if ((I2C & 8) == 0) return 0;
+    sda(0); i2c_wait(I2C_HALF); scl_low(); i2c_wait(I2C_HALF);
+    return 1;
+}
+static void i2c_stop(void) { sda(0); i2c_wait(I2C_HALF); scl_high(); i2c_wait(I2C_HALF); sda(1); i2c_wait(I2C_HALF); }
+static int i2c_write_byte(uint32_t b) {
+    for (uint32_t m = 0x80; m; m >>= 1) {
+        sda(b & m); i2c_wait(I2C_HALF);
+        if (!scl_high()) return 0;
+        i2c_wait(I2C_HALF); scl_low();
+    }
+    sda(1); i2c_wait(I2C_HALF);
+    if (!scl_high()) return 0;
+    i2c_wait(I2C_HALF);
+    int ack = (I2C & 8) == 0;
+    scl_low(); i2c_wait(I2C_HALF);
+    return ack;
+}
+static int i2c_read_byte(int ack) {
+    uint32_t b = 0;
+    sda(1);
+    for (int k = 0; k < 8; k++) {
+        i2c_wait(I2C_HALF);
+        if (!scl_high()) return -1;
+        i2c_wait(I2C_HALF);
+        b = (b << 1) | ((I2C & 8) ? 1 : 0);
+        scl_low();
+    }
+    sda(!ack); i2c_wait(I2C_HALF);
+    if (!scl_high()) return -1;
+    i2c_wait(I2C_HALF); scl_low(); sda(1); i2c_wait(I2C_HALF);
+    return (int)b;
+}
+static void i2c_recover(void) {             // a device left in the middle of a byte: clock it out
+    sda(1);
+    for (int k = 0; k < 9 && (I2C & 8) == 0; k++) { scl_low(); i2c_wait(I2C_HALF); scl_high(); i2c_wait(I2C_HALF); }
+    i2c_stop();
+}
+
+// i2c_write(addr, data): START, address (write), the bytes, STOP. True if every byte was acknowledged.
+// i2c_write(addr, b'') only checks that the device answers its address.
+static mp_obj_t board_i2c_write(mp_obj_t addr, mp_obj_t data) {
+    mp_buffer_info_t buf;
+    mp_get_buffer_raise(data, &buf, MP_BUFFER_READ);
+    if (!i2c_start()) { i2c_recover(); if (!i2c_start()) mp_raise_OSError(MP_EIO); }
+    int ok = i2c_write_byte(mp_obj_get_int(addr) << 1);
+    for (size_t k = 0; ok && k < buf.len; k++) ok = i2c_write_byte(((uint8_t *)buf.buf)[k]);
+    i2c_stop();
+    return mp_obj_new_bool(ok);
+}
+static MP_DEFINE_CONST_FUN_OBJ_2(board_i2c_write_obj, board_i2c_write);
+
+// i2c_read(addr, n): START, address (read), n bytes, STOP. The bytes, or None if the address is not acknowledged
+// (e.g. the SHT40 still measuring).
+static mp_obj_t board_i2c_read(mp_obj_t addr, mp_obj_t n_in) {
+    size_t n = mp_obj_get_int(n_in);
+    if (!i2c_start()) { i2c_recover(); if (!i2c_start()) mp_raise_OSError(MP_EIO); }
+    if (!i2c_write_byte((mp_obj_get_int(addr) << 1) | 1)) { i2c_stop(); return mp_const_none; }
+    vstr_t v;
+    vstr_init_len(&v, n);
+    for (size_t k = 0; k < n; k++) {
+        int b = i2c_read_byte(k + 1 < n);
+        if (b < 0) { i2c_stop(); vstr_clear(&v); mp_raise_OSError(MP_EIO); }
+        v.buf[k] = (char)b;
+    }
+    i2c_stop();
+    return mp_obj_new_bytes_from_vstr(&v);
+}
+static MP_DEFINE_CONST_FUN_OBJ_2(board_i2c_read_obj, board_i2c_read);
+
+// ------------------------------------------------------------------------------- the LCD (ST7735S, 160 x 80)
+
+#define LCD_W 160
+#define LCD_H 80
+static void lcd_byte(uint32_t v) { while ((LCD_STATUS & 1) == 0) { } LCD_TX = v; }
+static void lcd_cmd(uint32_t c) { lcd_byte(c); }
+static void lcd_data(uint32_t d) { lcd_byte(0x100u | (d & 0xff)); }
+static void lcd_idle(void) { while ((LCD_STATUS & 2) == 0) { } }
+static void wait_ms(uint32_t n) { uint32_t t0 = MP_HAL_MTIME; while (MP_HAL_MTIME - t0 < n * 1000u) { } }
+
+static const uint8_t lcd_init_seq[] = {             // Muse Lab's demo for this panel (lcd_init.c)
+    0xb1, 3, 0x05, 0x3c, 0x3c, 0xb2, 3, 0x05, 0x3c, 0x3c, 0xb3, 6, 0x05, 0x3c, 0x3c, 0x05, 0x3c, 0x3c,
+    0xb4, 1, 0x03, 0xc0, 3, 0xab, 0x0b, 0x04, 0xc1, 1, 0xc5, 0xc2, 2, 0x0d, 0x00, 0xc3, 2, 0x8d, 0x6a,
+    0xc4, 2, 0x8d, 0xee, 0xc5, 1, 0x0f,
+    0xe0, 16, 0x07, 0x0e, 0x08, 0x07, 0x10, 0x07, 0x02, 0x07, 0x09, 0x0f, 0x25, 0x36, 0x00, 0x08, 0x04, 0x10,
+    0xe1, 16, 0x0a, 0x0d, 0x08, 0x07, 0x0f, 0x07, 0x02, 0x07, 0x09, 0x0f, 0x25, 0x35, 0x00, 0x09, 0x04, 0x10,
+    0xfc, 1, 0x80, 0x3a, 1, 0x05
+};
+
+// lcd_init(place=3, turn=0): hardware reset, set-up, display on, at placement place (0..3; 3 = placement 4, where
+// the module works on the board); turn=1: the picture turned by 180 degrees.
+// lcd_turn(turn): the picture turned by 180 degrees (1) or not (0), at once (MADCTL only; redraw afterwards)
+static mp_obj_t board_lcd_turn(mp_obj_t t) {
+    lcd_cmd(0x36); lcd_data(mp_obj_is_true(t) ? 0xa8 : 0x78);
+    lcd_idle();
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_1(board_lcd_turn_obj, board_lcd_turn);
+
+static mp_obj_t board_lcd_init(size_t n_args, const mp_obj_t *args) {
+    uint32_t p = n_args > 0 ? mp_obj_get_int(args[0]) & 3 : 3;
+    uint32_t turn = n_args > 1 ? mp_obj_is_true(args[1]) : 0;
+    LCD_CTRL = (p << 2) | 2; wait_ms(20);             // RESET low
+    LCD_CTRL = p << 2; wait_ms(120);                  // RESET high
+    LCD_CTRL = (p << 2) | 1;                          // CS
+    lcd_cmd(0x11); lcd_idle(); wait_ms(120);          // sleep out
+    for (size_t i = 0; i < sizeof(lcd_init_seq); i += 2 + lcd_init_seq[i + 1]) {
+        lcd_cmd(lcd_init_seq[i]);
+        for (int k = 0; k < lcd_init_seq[i + 1]; k++) lcd_data(lcd_init_seq[i + 2 + k]);
+    }
+    lcd_cmd(0x36); lcd_data(turn ? 0xa8 : 0x78);      // landscape
+    lcd_cmd(0x21);                                    // inversion on (IPS)
+    lcd_cmd(0x29);                                    // display on
+    lcd_idle();
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(board_lcd_init_obj, 0, 2, board_lcd_init);
+
+static void lcd_window(uint32_t x0, uint32_t y0, uint32_t x1, uint32_t y1) {
+    x0 += 1; x1 += 1; y0 += 26; y1 += 26;             // this panel's window in the controller's memory
+    lcd_cmd(0x2a); lcd_data(x0 >> 8); lcd_data(x0); lcd_data(x1 >> 8); lcd_data(x1);
+    lcd_cmd(0x2b); lcd_data(y0 >> 8); lcd_data(y0); lcd_data(y1 >> 8); lcd_data(y1);
+    lcd_cmd(0x2c);
+}
+static void lcd_pixel(uint32_t c) { lcd_byte(0x100u | ((c >> 8) & 0xff)); lcd_byte(0x100u | (c & 0xff)); }
+
+// lcd_fill(x, y, w, h, colour): a rectangle in RGB565, clipped to the screen
+static mp_obj_t board_lcd_fill(size_t n_args, const mp_obj_t *args) {
+    int x = mp_obj_get_int(args[0]), y = mp_obj_get_int(args[1]), w = mp_obj_get_int(args[2]), h = mp_obj_get_int(args[3]);
+    uint32_t c = mp_obj_get_int(args[4]);
+    if (x < 0) { w += x; x = 0; }
+    if (y < 0) { h += y; y = 0; }
+    if (x + w > LCD_W) w = LCD_W - x;
+    if (y + h > LCD_H) h = LCD_H - y;
+    if (w <= 0 || h <= 0) return mp_const_none;
+    lcd_window(x, y, x + w - 1, y + h - 1);
+    for (int n = w * h; n; n--) lcd_pixel(c);
+    lcd_idle();
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(board_lcd_fill_obj, 5, 5, board_lcd_fill);
+
+// lcd_blit(x, y, w, h, pixels): a w x h picture, row by row, RGB565 (e.g. array('H'), or bytes, little endian)
+static mp_obj_t board_lcd_blit(size_t n_args, const mp_obj_t *args) {
+    int x = mp_obj_get_int(args[0]), y = mp_obj_get_int(args[1]), w = mp_obj_get_int(args[2]), h = mp_obj_get_int(args[3]);
+    mp_buffer_info_t b;
+    mp_get_buffer_raise(args[4], &b, MP_BUFFER_READ);
+    if (w <= 0 || h <= 0 || x < 0 || y < 0 || x + w > LCD_W || y + h > LCD_H || b.len < (size_t)(2 * w * h)) {
+        mp_raise_ValueError(MP_ERROR_TEXT("lcd_blit: inside 160 x 80, and 2 * w * h bytes"));
+    }
+    const uint8_t *p = b.buf;
+    lcd_window(x, y, x + w - 1, y + h - 1);
+    for (int n = w * h; n; n--, p += 2) lcd_pixel(p[0] | (p[1] << 8));
+    lcd_idle();
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(board_lcd_blit_obj, 5, 5, board_lcd_blit);
+
+static const unsigned char degree[16] = { 0x00, 0x00, 0x30, 0x48, 0x48, 0x30 };
+
+// lcd_text(x, y, text, scale=1, fg=0xffff, bg=0): the 8 x 16 font times scale; '\x7f' (or the degree sign) draws
+// a degree sign. Returns the x after the text.
+static mp_obj_t board_lcd_text(size_t n_args, const mp_obj_t *args) {
+    int x = mp_obj_get_int(args[0]), y = mp_obj_get_int(args[1]);
+    size_t len;
+    const char *t = mp_obj_str_get_data(args[2], &len);
+    int s = n_args > 3 ? mp_obj_get_int(args[3]) : 1;
+    uint32_t fg = n_args > 4 ? mp_obj_get_int(args[4]) : 0xffff, bg = n_args > 5 ? mp_obj_get_int(args[5]) : 0;
+    if (s < 1) s = 1;
+    if (s > 4) s = 4;
+    for (size_t i = 0; i < len; i++) {
+        unsigned char ch = t[i];
+        if (ch == 0xc2 && i + 1 < len && (unsigned char)t[i + 1] == 0xb0) { ch = 0x7f; i++; }   // UTF-8 degree sign
+        if (x < 0 || y < 0 || x + 8 * s > LCD_W || y + 16 * s > LCD_H) { x += 8 * s; continue; }
+        const unsigned char *g = ch == 0x7f ? degree : ucFont8x16[(ch < FONT_FIRST || ch > FONT_LAST ? '?' : ch) - FONT_FIRST];
+        lcd_window(x, y, x + 8 * s - 1, y + 16 * s - 1);
+        for (int row = 0; row < 16 * s; row++) {
+            uint32_t bits = g[row / s];
+            for (int col = 0; col < 8 * s; col++) lcd_pixel((bits & (0x80u >> (col / s))) ? fg : bg);
+        }
+        x += 8 * s;
+    }
+    lcd_idle();
+    return MP_OBJ_NEW_SMALL_INT(x);
+}
+static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(board_lcd_text_obj, 3, 6, board_lcd_text);
+
+// ------------------------------------------------------------------------------- UART1 to the ESP32-C3
+
+// esp_send(text): the bytes out on UART1, each as soon as the transmitter takes it (about 87 us per byte)
+// usb_read(): the next byte typed on the USB terminal, or -1 if none waits; Ctrl-C raises KeyboardInterrupt
+static mp_obj_t board_usb_read(void) {
+    int k = board_kept_pop();
+    if (k >= 0) return MP_OBJ_NEW_SMALL_INT(k);
+    if ((UART_STATUS & 2) == 0) return MP_OBJ_NEW_SMALL_INT(-1);
+    uint32_t c = UART_RX & 0xff;
+    if (c == 3) mp_raise_type(&mp_type_KeyboardInterrupt);
+    return MP_OBJ_NEW_SMALL_INT(c);
+}
+static MP_DEFINE_CONST_FUN_OBJ_0(board_usb_read_obj, board_usb_read);
+
+// write(text): the bytes on the USB terminal as they are (no line-end translation)
+static mp_obj_t board_write(mp_obj_t data) {
+    mp_buffer_info_t b;
+    mp_get_buffer_raise(data, &b, MP_BUFFER_READ);
+    for (size_t i = 0; i < b.len; i++) {
+        while ((UART_STATUS & 1) == 0) { }
+        UART_TX = ((const uint8_t *)b.buf)[i];
+    }
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_1(board_write_obj, board_write);
+
+// esp_read(): the next byte from the ESP32 (UART1), or -1 if none waits
+static mp_obj_t board_esp_read(void) {
+    if ((UART1_STATUS & 2) == 0) return MP_OBJ_NEW_SMALL_INT(-1);
+    return MP_OBJ_NEW_SMALL_INT(UART1_RX & 0xff);
+}
+static MP_DEFINE_CONST_FUN_OBJ_0(board_esp_read_obj, board_esp_read);
+
+static mp_obj_t board_esp_send(mp_obj_t data) {
+    mp_buffer_info_t b;
+    mp_get_buffer_raise(data, &b, MP_BUFFER_READ);
+    for (size_t i = 0; i < b.len; i++) {
+        while ((UART1_STATUS & 1) == 0) { }
+        UART1_TX = ((const uint8_t *)b.buf)[i];
+    }
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_1(board_esp_send_obj, board_esp_send);
+
+static const mp_rom_map_elem_t board_globals_table[] = {
+    { MP_ROM_QSTR(MP_QSTR___name__), MP_ROM_QSTR(MP_QSTR_board) },
+    { MP_ROM_QSTR(MP_QSTR_led), MP_ROM_PTR(&board_led_obj) },
+    { MP_ROM_QSTR(MP_QSTR_sleep_ms), MP_ROM_PTR(&board_sleep_ms_obj) },
+    { MP_ROM_QSTR(MP_QSTR_ticks_ms), MP_ROM_PTR(&board_ticks_ms_obj) },
+    { MP_ROM_QSTR(MP_QSTR_i2c_write), MP_ROM_PTR(&board_i2c_write_obj) },
+    { MP_ROM_QSTR(MP_QSTR_i2c_read), MP_ROM_PTR(&board_i2c_read_obj) },
+    { MP_ROM_QSTR(MP_QSTR_lcd_init), MP_ROM_PTR(&board_lcd_init_obj) },
+    { MP_ROM_QSTR(MP_QSTR_lcd_fill), MP_ROM_PTR(&board_lcd_fill_obj) },
+    { MP_ROM_QSTR(MP_QSTR_lcd_text), MP_ROM_PTR(&board_lcd_text_obj) },
+    { MP_ROM_QSTR(MP_QSTR_lcd_blit), MP_ROM_PTR(&board_lcd_blit_obj) },
+    { MP_ROM_QSTR(MP_QSTR_lcd_turn), MP_ROM_PTR(&board_lcd_turn_obj) },
+    { MP_ROM_QSTR(MP_QSTR_esp_send), MP_ROM_PTR(&board_esp_send_obj) },
+    { MP_ROM_QSTR(MP_QSTR_esp_read), MP_ROM_PTR(&board_esp_read_obj) },
+    { MP_ROM_QSTR(MP_QSTR_usb_read), MP_ROM_PTR(&board_usb_read_obj) },
+    { MP_ROM_QSTR(MP_QSTR_write), MP_ROM_PTR(&board_write_obj) },
+    { MP_ROM_QSTR(MP_QSTR_ticks_us), MP_ROM_PTR(&board_ticks_us_obj) },
+};
+static MP_DEFINE_CONST_DICT(board_globals, board_globals_table);
+
+const mp_obj_module_t board_module = {
+    .base = { &mp_type_module },
+    .globals = (mp_obj_dict_t *)&board_globals,
+};
+MP_REGISTER_MODULE(MP_QSTR_board, board_module);

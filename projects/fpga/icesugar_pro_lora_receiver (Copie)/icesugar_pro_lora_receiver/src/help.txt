@@ -1,0 +1,11 @@
+MicroPython on the RV32IMF core (Chisel) on the iCESugar-Pro, from the SDRAM.
+  app.run()          the LoRa receiver: T, RH, light of the station on the LCD and here (Ctrl-C stops it)
+  app.unpack(packet) decrypt and check a 32-byte packet: (n, lux, T, RH); ValueError if not the station's
+  app.got, app.lost, app.bad   packets accepted, missing numbers, packets refused
+  cryptolib.aes(key, 1).encrypt(data) / .decrypt(data)   AES-128 (mode 1 ECB, 2 CBC with an IV)
+  lora.begin()       reset the SX1278 (P2), set it up, receive; lora.receive(): None or (packet, RSSI, SNR)
+  lora.alive(), lora.read(reg), lora.write(reg, v), board.lora_xfer(b'..'), board.lora_dio0()
+  board.led(c)       RGB LED, bits 2:0 = blue, green, red
+  board.lcd_text(x, y, 'text', scale, fg, bg), board.lcd_fill(x, y, w, h, colour)  (160 x 80, RGB565)
+  board.i2c_write(addr, b'..'), board.i2c_read(addr, n), board.sleep_ms(n), board.ticks_ms()
+  Ctrl-D: soft reset (the application starts again)

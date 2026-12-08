@@ -1,0 +1,557 @@
+Info: constraining clock net 'clk_i' to 25.00 MHz
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      8480/24288    34%
+Info:         logic LUTs:   7738/24288    31%
+Info:         carry LUTs:    742/24288     3%
+Info:           RAM LUTs:      0/ 3036     0%
+Info:          RAMW LUTs:      0/ 6072     0%
+
+Info:      Total DFFs:      2199/24288     9%
+
+Info: Packing IOs..
+Info: pin 'uart_tx$tr_io' constrained to Bel 'X38/Y0/PIOA'.
+Info: pin 'uart_rx$tr_io' constrained to Bel 'X42/Y0/PIOA'.
+Info: pin 'led_r$tr_io' constrained to Bel 'X49/Y0/PIOA'.
+Info: pin 'led_g$tr_io' constrained to Bel 'X53/Y0/PIOA'.
+Info: pin 'led_b$tr_io' constrained to Bel 'X53/Y0/PIOB'.
+Info: pin 'io_T6$tr_io' constrained to Bel 'X4/Y50/PIOA'.
+Info: pin 'io_T3$tr_io' constrained to Bel 'X0/Y41/PIOD'.
+Info: pin 'io_R7$tr_io' constrained to Bel 'X6/Y50/PIOA'.
+Info: pin 'io_R6$tr_io' constrained to Bel 'X4/Y50/PIOB'.
+Info: pin 'io_R5$tr_io' constrained to Bel 'X0/Y44/PIOA'.
+Info: pin 'io_R3$tr_io' constrained to Bel 'X0/Y41/PIOB'.
+Info: pin 'io_P7$tr_io' constrained to Bel 'X6/Y50/PIOB'.
+Info: pin 'io_P13$tr_io' constrained to Bel 'X72/Y41/PIOA'.
+Info: pin 'io_P12$tr_io' constrained to Bel 'X72/Y47/PIOD'.
+Info: pin 'io_P11$tr_io' constrained to Bel 'X72/Y47/PIOC'.
+Info: pin 'io_P1$tr_io' constrained to Bel 'X0/Y35/PIOA'.
+Info: pin 'io_N3$tr_io' constrained to Bel 'X0/Y35/PIOD'.
+Info: pin 'io_N12$tr_io' constrained to Bel 'X72/Y44/PIOD'.
+Info: pin 'io_N1$tr_io' constrained to Bel 'X0/Y32/PIOA'.
+Info: pin 'io_M2$tr_io' constrained to Bel 'X0/Y26/PIOD'.
+Info: pin 'io_M13$tr_io' constrained to Bel 'X72/Y35/PIOC'.
+Info: pin 'io_M12$tr_io' constrained to Bel 'X72/Y44/PIOC'.
+Info: pin 'io_K1$tr_io' constrained to Bel 'X0/Y23/PIOC'.
+Info: pin 'io_J14$tr_io' constrained to Bel 'X72/Y20/PIOC'.
+Info: pin 'io_J13$tr_io' constrained to Bel 'X72/Y17/PIOC'.
+Info: pin 'io_H14$tr_io' constrained to Bel 'X72/Y14/PIOD'.
+Info: pin 'io_H13$tr_io' constrained to Bel 'X72/Y17/PIOB'.
+Info: pin 'io_G2$tr_io' constrained to Bel 'X0/Y14/PIOB'.
+Info: pin 'io_F2$tr_io' constrained to Bel 'X0/Y11/PIOC'.
+Info: pin 'io_F14$tr_io' constrained to Bel 'X72/Y5/PIOD'.
+Info: pin 'io_F13$tr_io' constrained to Bel 'X72/Y8/PIOC'.
+Info: pin 'io_E4$tr_io' constrained to Bel 'X9/Y0/PIOA'.
+Info: pin 'io_E3$tr_io' constrained to Bel 'X0/Y5/PIOC'.
+Info: pin 'io_E14$tr_io' constrained to Bel 'X72/Y5/PIOC'.
+Info: pin 'io_E13$tr_io' constrained to Bel 'X62/Y0/PIOB'.
+Info: pin 'io_E12$tr_io' constrained to Bel 'X58/Y0/PIOB'.
+Info: pin 'io_E1$tr_io' constrained to Bel 'X0/Y11/PIOD'.
+Info: pin 'io_D9$tr_io' constrained to Bel 'X40/Y0/PIOA'.
+Info: pin 'io_D8$tr_io' constrained to Bel 'X33/Y0/PIOB'.
+Info: pin 'io_D6$tr_io' constrained to Bel 'X20/Y0/PIOB'.
+Info: pin 'io_D4$tr_io' constrained to Bel 'X9/Y0/PIOB'.
+Info: pin 'io_D12$tr_io' constrained to Bel 'X58/Y0/PIOA'.
+Info: pin 'io_D1$tr_io' constrained to Bel 'X0/Y8/PIOA'.
+Info: pin 'io_C8$tr_io' constrained to Bel 'X35/Y0/PIOA'.
+Info: pin 'io_C7$tr_io' constrained to Bel 'X27/Y0/PIOA'.
+Info: pin 'io_C5$tr_io' constrained to Bel 'X15/Y0/PIOA'.
+Info: pin 'io_C3$tr_io' constrained to Bel 'X0/Y2/PIOC'.
+Info: pin 'io_C2$tr_io' constrained to Bel 'X0/Y5/PIOB'.
+Info: pin 'io_C13$tr_io' constrained to Bel 'X60/Y0/PIOB'.
+Info: pin 'io_C11$tr_io' constrained to Bel 'X49/Y0/PIOB'.
+Info: pin 'io_B8$tr_io' constrained to Bel 'X35/Y0/PIOB'.
+Info: pin 'io_B6$tr_io' constrained to Bel 'X22/Y0/PIOB'.
+Info: pin 'io_B5$tr_io' constrained to Bel 'X15/Y0/PIOB'.
+Info: pin 'io_B1$tr_io' constrained to Bel 'X0/Y2/PIOA'.
+Info: pin 'io_A8$tr_io' constrained to Bel 'X29/Y0/PIOB'.
+Info: pin 'io_A6$tr_io' constrained to Bel 'X18/Y0/PIOB'.
+Info: pin 'io_A5$tr_io' constrained to Bel 'X18/Y0/PIOA'.
+Info: pin 'io_A2$tr_io' constrained to Bel 'X4/Y0/PIOA'.
+Info: pin 'clk_i$tr_io' constrained to Bel 'X0/Y47/PIOC'.
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     623 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk_i$TRELLIS_IO_IN to global network
+Info: Checksum: 0x5aa03ea8
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:      59/    197    29%
+Info: 	                DCCA:       1/     56     1%
+Info: 	              DP16KD:      32/     56    57%
+Info: 	          MULT18X18D:       4/     28    14%
+Info: 	              ALU54B:       0/     14     0%
+Info: 	             EHXPLLL:       0/      2     0%
+Info: 	             EXTREFB:       0/      1     0%
+Info: 	                DCUA:       0/      1     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    128     0%
+Info: 	            SIOLOGIC:       0/     69     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/      8     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:    2199/  24288     9%
+Info: 	        TRELLIS_COMB:    8572/  24288    35%
+Info: 	        TRELLIS_RAMW:       0/   3036     0%
+
+Info: Placed 59 cells based on constraints.
+Info: Creating initial analytic placement for 5724 cells, random placement wirelen = 347549.
+Info:     at initial placer iter 0, wirelen = 4227
+Info:     at initial placer iter 1, wirelen = 4051
+Info:     at initial placer iter 2, wirelen = 3952
+Info:     at initial placer iter 3, wirelen = 4030
+Info: Running main analytical placer, max placement attempts per cell = 14761461.
+Info:     at iteration #1, type ALL: wirelen solved = 4107, spread = 106268, legal = 105731; time = 0.72s
+Info:     at iteration #2, type ALL: wirelen solved = 8988, spread = 78296, legal = 78976; time = 0.53s
+Info:     at iteration #3, type ALL: wirelen solved = 15535, spread = 61877, legal = 62785; time = 0.58s
+Info:     at iteration #4, type ALL: wirelen solved = 18418, spread = 56289, legal = 58018; time = 0.61s
+Info:     at iteration #5, type ALL: wirelen solved = 20128, spread = 53678, legal = 55344; time = 0.68s
+Info:     at iteration #6, type ALL: wirelen solved = 22824, spread = 49547, legal = 50985; time = 0.53s
+Info:     at iteration #7, type ALL: wirelen solved = 23455, spread = 48335, legal = 50975; time = 0.54s
+Info:     at iteration #8, type ALL: wirelen solved = 25052, spread = 47063, legal = 49399; time = 0.64s
+Info:     at iteration #9, type ALL: wirelen solved = 26534, spread = 46535, legal = 49089; time = 0.59s
+Info:     at iteration #10, type ALL: wirelen solved = 27486, spread = 46631, legal = 48888; time = 0.53s
+Info:     at iteration #11, type ALL: wirelen solved = 28629, spread = 44740, legal = 47703; time = 0.67s
+Info:     at iteration #12, type ALL: wirelen solved = 28633, spread = 44101, legal = 46658; time = 0.48s
+Info:     at iteration #13, type ALL: wirelen solved = 29053, spread = 44198, legal = 46758; time = 0.49s
+Info:     at iteration #14, type ALL: wirelen solved = 29177, spread = 44476, legal = 47265; time = 0.56s
+Info:     at iteration #15, type ALL: wirelen solved = 29795, spread = 43943, legal = 46643; time = 0.49s
+Info:     at iteration #16, type ALL: wirelen solved = 30216, spread = 43217, legal = 45697; time = 0.49s
+Info:     at iteration #17, type ALL: wirelen solved = 30383, spread = 44039, legal = 46897; time = 0.50s
+Info:     at iteration #18, type ALL: wirelen solved = 30987, spread = 43339, legal = 46090; time = 0.49s
+Info:     at iteration #19, type ALL: wirelen solved = 31019, spread = 42669, legal = 45487; time = 0.49s
+Info:     at iteration #20, type ALL: wirelen solved = 30753, spread = 43308, legal = 46295; time = 0.52s
+Info:     at iteration #21, type ALL: wirelen solved = 31335, spread = 42793, legal = 45123; time = 0.57s
+Info:     at iteration #22, type ALL: wirelen solved = 31175, spread = 43950, legal = 46621; time = 0.50s
+Info:     at iteration #23, type ALL: wirelen solved = 31820, spread = 43166, legal = 45993; time = 0.63s
+Info:     at iteration #24, type ALL: wirelen solved = 31733, spread = 43413, legal = 46405; time = 0.58s
+Info:     at iteration #25, type ALL: wirelen solved = 32350, spread = 44180, legal = 47022; time = 0.58s
+Info:     at iteration #26, type ALL: wirelen solved = 32985, spread = 44484, legal = 46930; time = 0.53s
+Info: HeAP Placer Time: 18.95s
+Info:   of which solving equations: 13.52s
+Info:   of which spreading cells: 1.24s
+Info:   of which strict legalisation: 1.42s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 2537, wirelen = 45123
+Info:   at iteration #5: temp = 0.000000, timing cost = 2468, wirelen = 40740
+Info:   at iteration #10: temp = 0.000000, timing cost = 2796, wirelen = 39710
+Info:   at iteration #15: temp = 0.000000, timing cost = 2761, wirelen = 39266
+Info:   at iteration #15: temp = 0.000000, timing cost = 2700, wirelen = 39287 
+Info: SA placement time 19.58s
+
+Info: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 34.26 MHz (PASS at 25.00 MHz)
+
+Info: Max delay <async>                             -> posedge $glbnet$clk_i$TRELLIS_IO_IN: 1.04 ns
+Info: Max delay posedge $glbnet$clk_i$TRELLIS_IO_IN -> <async>                            : 5.80 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 24 endpoint(s)
+Info:          + represents [1,24) endpoint(s)
+Info: [ 10808,  12230) |+
+Info: [ 12230,  13652) |****+
+Info: [ 13652,  15074) |*********+
+Info: [ 15074,  16496) |******************+
+Info: [ 16496,  17918) |************+
+Info: [ 17918,  19340) |****+
+Info: [ 19340,  20762) |+
+Info: [ 20762,  22184) |+
+Info: [ 22184,  23606) |*+
+Info: [ 23606,  25028) |+
+Info: [ 25028,  26450) |+
+Info: [ 26450,  27872) |***+
+Info: [ 27872,  29294) |******+
+Info: [ 29294,  30716) |************+
+Info: [ 30716,  32138) |*************+
+Info: [ 32138,  33560) |***********************************************+
+Info: [ 33560,  34982) |************************************************************ 
+Info: [ 34982,  36404) |***************************************+
+Info: [ 36404,  37826) |***************************************+
+Info: [ 37826,  39248) |*********+
+Info: Checksum: 0x55de5942
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk_i$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 36867 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      324        675 |  324   675 |     36438|       1.23       1.23|
+Info:       2000 |      551       1448 |  227   773 |     35913|       0.34       1.57|
+Info:       3000 |      777       2222 |  226   774 |     35394|       0.45       2.01|
+Info:       4000 |      988       3011 |  211   789 |     34864|       0.42       2.43|
+Info:       5000 |     1230       3769 |  242   758 |     34337|       0.40       2.83|
+Info:       6000 |     1465       4534 |  235   765 |     33794|       0.41       3.25|
+Info:       7000 |     1738       5261 |  273   727 |     33336|       0.61       3.86|
+Info:       8000 |     1967       6032 |  229   771 |     32719|       0.56       4.41|
+Info:       9000 |     2219       6780 |  252   748 |     32177|       0.51       4.92|
+Info:      10000 |     2447       7552 |  228   772 |     31691|       0.40       5.32|
+Info:      11000 |     2654       8345 |  207   793 |     31072|       0.40       5.72|
+Info:      12000 |     2865       9134 |  211   789 |     30739|       0.48       6.20|
+Info:      13000 |     3069       9930 |  204   796 |     30131|       0.44       6.64|
+Info:      14000 |     3269      10730 |  200   800 |     29561|       0.41       7.05|
+Info:      15000 |     3499      11500 |  230   770 |     28888|       0.57       7.61|
+Info:      16000 |     3696      12303 |  197   803 |     28284|       0.48       8.09|
+Info:      17000 |     3903      13096 |  207   793 |     27588|       0.50       8.60|
+Info:      18000 |     4209      13790 |  306   694 |     27108|       0.53       9.13|
+Info:      19000 |     4441      14558 |  232   768 |     26600|       0.66       9.79|
+Info:      20000 |     4655      15344 |  214   786 |     26090|       0.51      10.30|
+Info:      21000 |     4918      16081 |  263   737 |     25602|       0.58      10.88|
+Info:      22000 |     5252      16747 |  334   666 |     25206|       0.48      11.36|
+Info:      23000 |     5588      17411 |  336   664 |     24635|       0.43      11.79|
+Info:      24000 |     5840      18159 |  252   748 |     24162|       0.65      12.44|
+Info:      25000 |     6169      18830 |  329   671 |     23645|       0.66      13.10|
+Info:      26000 |     6476      19523 |  307   693 |     23188|       0.80      13.89|
+Info:      27000 |     6817      20182 |  341   659 |     22732|       0.47      14.36|
+Info:      28000 |     7184      20815 |  367   633 |     22419|       0.56      14.92|
+Info:      29000 |     7553      21446 |  369   631 |     21995|       0.56      15.47|
+Info:      30000 |     7872      22127 |  319   681 |     21509|       0.66      16.13|
+Info:      31000 |     8218      22781 |  346   654 |     21083|       0.60      16.73|
+Info:      32000 |     8533      23466 |  315   685 |     20494|       0.50      17.23|
+Info:      33000 |     8740      24259 |  207   793 |     20175|       0.68      17.91|
+Info:      34000 |     8993      24965 |  253   706 |     19573|       0.48      18.38|
+Info:      35000 |     9346      25543 |  353   578 |     19067|       0.58      18.96|
+Info:      36000 |     9696      26123 |  350   580 |     18649|       0.46      19.42|
+Info:      37000 |    10072      26704 |  376   581 |     18158|       0.45      19.87|
+Info:      38000 |    10420      27279 |  348   575 |     17627|       0.45      20.32|
+Info:      39000 |    10743      27854 |  323   575 |     17008|       0.39      20.71|
+Info:      40000 |    11043      28476 |  300   622 |     16380|       0.37      21.08|
+Info:      41000 |    11338      29111 |  295   635 |     15812|       0.44      21.52|
+Info:      42000 |    11560      29797 |  222   686 |     15210|       0.49      22.02|
+Info:      43000 |    11781      30507 |  221   710 |     14566|       0.46      22.48|
+Info:      44000 |    11959      31278 |  178   771 |     13774|       0.44      22.92|
+Info:      45000 |    12091      32083 |  132   805 |     12943|       0.34      23.26|
+Info:      46000 |    12225      32882 |  134   799 |     12090|       0.43      23.69|
+Info:      47000 |    12443      33605 |  218   723 |     11526|       0.52      24.21|
+Info:      48000 |    12600      34378 |  157   773 |     10763|       0.39      24.60|
+Info:      49000 |    12789      35140 |  189   762 |     10036|       0.42      25.02|
+Info:      50000 |    12956      35928 |  167   788 |      9377|       0.39      25.40|
+Info:      51000 |    13138      36660 |  182   732 |      8585|       0.35      25.76|
+Info:      52000 |    13328      37437 |  190   777 |      7939|       0.43      26.18|
+Info:      53000 |    13509      38196 |  181   759 |      7183|       0.36      26.54|
+Info:      54000 |    13695      38986 |  186   790 |      6589|       0.44      26.98|
+Info:      55000 |    13860      39745 |  165   759 |      5813|       0.47      27.45|
+Info:      56000 |    13997      40467 |  137   722 |      4973|       0.35      27.81|
+Info:      57000 |    14146      41201 |  149   734 |      4427|       0.39      28.20|
+Info:      58000 |    14300      41891 |  154   690 |      3654|       0.41      28.60|
+Info:      59000 |    14399      42511 |   99   620 |      2775|       0.33      28.93|
+Info:      60000 |    14513      43138 |  114   627 |      2010|       0.58      29.51|
+Info:      61000 |    14721      43831 |  208   693 |      1464|       0.67      30.18|
+Info:      62000 |    14997      44537 |  276   706 |       848|       0.60      30.78|
+Info:      63000 |    15168      45103 |  171   566 |       272|       0.63      31.41|
+Info:      63423 |    15268      45312 |  100   209 |         0|       0.28      31.69|
+Info: Routing complete.
+Info: Router1 time 31.69s
+Info: Checksum: 0xf8f02c12
+
+Info: Critical path report for clock '$glbnet$clk_i$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source soc.core.idex_inst_TRELLIS_FF_Q_6.Q
+Info:    routing  0.65  1.18 Net soc.core.idex_ctrl_csr_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D[1] (18,17) -> (18,17)
+Info:                          Sink soc.core.exmem_trap_LUT4_C_Z_L6MUX21_Z_SD_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  1.41 Source soc.core.exmem_trap_LUT4_C_Z_L6MUX21_Z_SD_LUT4_Z.F
+Info:    routing  0.71  2.12 Net soc.core.exmem_trap_LUT4_C_Z_L6MUX21_Z_SD[5] (18,17) -> (18,15)
+Info:                          Sink soc.core.exmem_trap_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  2.38 Source soc.core.exmem_trap_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.69  4.07 Net soc.core.exmem_trap_LUT4_C_Z[4] (18,15) -> (22,20)
+Info:                          Sink soc.core.exmem_trap_LUT4_C_Z_LUT4_D.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  4.30 Source soc.core.exmem_trap_LUT4_C_Z_LUT4_D.F
+Info:    routing  0.74  5.04 Net soc.core._GEN_132_TRELLIS_FF_Q_1_DI_PFUMX_Z_1_C0[3] (22,20) -> (22,20)
+Info:                          Sink soc.core.mul.product_MULT18X18D_P9_B7_PFUMX_Z_ALUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  5.28 Source soc.core.mul.product_MULT18X18D_P9_B7_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  5.28 Net soc.core.mul.product_MULT18X18D_P9_B7_PFUMX_Z_ALUT (22,20) -> (22,20)
+Info:                          Sink soc.core.mul.product_MULT18X18D_P9_B7_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:133.22-133.24
+Info:      logic  0.17  5.44 Source soc.core.mul.product_MULT18X18D_P9_B7_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  1.29  6.74 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_B1_PFUMX_Z_C0_LUT4_D_Z[0] (22,20) -> (22,14)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_B1_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  6.97 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_B1_LUT4_Z.F
+Info:    routing  1.46  8.43 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_B1[3] (22,14) -> (26,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.B
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.45  8.88 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  8.88 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (26,11) -> (26,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  8.95 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  8.95 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (26,11) -> (26,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  8.95 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  8.95 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (26,11) -> (26,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.02 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  9.02 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (26,11) -> (26,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  9.02 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  9.02 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT (26,11) -> (26,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.09 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  9.09 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (26,11) -> (26,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  9.09 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  9.09 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT (26,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.16 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.16 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_FCI_INT (27,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.16 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.16 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT (27,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.23 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.23 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (27,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.23 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.23 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (27,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.30 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.30 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (27,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.30 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.30 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (27,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.37 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.37 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (27,11) -> (27,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.37 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.37 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (27,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.44 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.44 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (28,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.44 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.44 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (28,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.51 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.51 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (28,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.51 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.51 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (28,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.59 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.59 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (28,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.59 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.59 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (28,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.66 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.66 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (28,11) -> (28,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.66 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.66 Net $nextpnr_CCU2C_31$CIN (28,11) -> (29,11)
+Info:                          Sink $nextpnr_CCU2C_31$CCU2_COMB0.FCI
+Info:      logic  0.44  10.10 Source $nextpnr_CCU2C_31$CCU2_COMB0.F
+Info:    routing  0.83  10.93 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (29,11) -> (29,11)
+Info:                          Sink $nextpnr_CCU2C_31$CCU2_COMB1.A
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:700.27-700.38
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.45  11.38 Source $nextpnr_CCU2C_31$CCU2_COMB1.FCO
+Info:    routing  0.00  11.38 Net $nextpnr_CCU2C_31$COUT (29,11) -> (29,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_LUT4_D_Z_CCU2C_S1$CCU2_COMB0.FCI
+Info:      logic  0.07  11.45 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_LUT4_D_Z_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  11.45 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_LUT4_D_Z_CCU2C_S1$CCU2_FCI_INT (29,11) -> (29,11)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_LUT4_D_Z_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  11.45 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_LUT4_D_Z_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  11.45 Net $nextpnr_CCU2C_32$CIN (29,11) -> (29,11)
+Info:                          Sink $nextpnr_CCU2C_32$CCU2_COMB0.FCI
+Info:      logic  0.44  11.89 Source $nextpnr_CCU2C_32$CCU2_COMB0.F
+Info:    routing  1.04  12.93 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_LUT4_D_Z[2] (29,11) -> (26,8)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_L6MUX21_Z_2_SD_LUT4_Z_D_LUT4_D_Z_LUT4_D_Z_LUT4_Z_D_LUT4_D_1_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  13.16 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_L6MUX21_Z_2_SD_LUT4_Z_D_LUT4_D_Z_LUT4_D_Z_LUT4_Z_D_LUT4_D_1_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_Z.F
+Info:    routing  0.76  13.93 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_S1_L6MUX21_Z_2_SD_LUT4_Z_D_LUT4_D_Z_LUT4_D_Z_LUT4_Z_D_LUT4_D_1_Z_LUT4_D_Z_PFUMX_ALUT_Z[5] (26,8) -> (26,7)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z_B_LUT4_D_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  14.19 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z_B_LUT4_D_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  14.19 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z_B_LUT4_D_Z_L6MUX21_Z_D1 (26,7) -> (26,7)
+Info:                          Sink soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z_B_LUT4_D_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  14.43 Source soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z_B_LUT4_D_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.09  15.52 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z_B_LUT4_D_Z[5] (26,7) -> (21,10)
+Info:                          Sink soc.clint.io_mtip_REG_LUT4_A_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  15.77 Source soc.clint.io_mtip_REG_LUT4_A_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  15.77 Net soc.clint.io_mtip_REG_LUT4_A_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_L6MUX21_Z_1_D1 (21,10) -> (21,10)
+Info:                          Sink soc.clint.io_mtip_REG_LUT4_A_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  16.01 Source soc.clint.io_mtip_REG_LUT4_A_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.40  17.41 Net soc.clint.io_mtip_REG_LUT4_A_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z[4] (21,10) -> (14,12)
+Info:                          Sink soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S0_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  17.65 Source soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S0_LUT4_Z.F
+Info:    routing  0.79  18.44 Net soc.core._fetchPc_T_1_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_CCU2C_S0_COUT_CCU2C_CIN_S0_LUT4_C_Z_LUT4_D_Z[2] (14,12) -> (14,11)
+Info:                          Sink soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  18.67 Source soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  18.67 Net soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT (14,11) -> (14,11)
+Info:                          Sink soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:141.30-141.32
+Info:      logic  0.17  18.84 Source soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  18.84 Net soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1 (14,11) -> (14,11)
+Info:                          Sink soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  19.08 Source soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.33  20.41 Net soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_B_Z_PFUMX_BLUT_Z[5] (14,11) -> (14,24)
+Info:                          Sink soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  20.64 Source soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z.F
+Info:    routing  1.38  22.02 Net soc.core.csr.mtval_TRELLIS_FF_Q_11_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_B_Z_PFUMX_BLUT_Z_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_D_Z_PFUMX_BLUT_Z[3] (14,24) -> (11,14)
+Info:                          Sink soc.core.fetchPc_TRELLIS_FF_Q_16_DI_PFUMX_C0_Z_PFUMX_Z_1_ALUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  22.26 Source soc.core.fetchPc_TRELLIS_FF_Q_16_DI_PFUMX_C0_Z_PFUMX_Z_1_ALUT_LUT4_Z.F
+Info:    routing  0.00  22.26 Net soc.core.fetchPc_TRELLIS_FF_Q_16_DI_PFUMX_C0_Z_PFUMX_Z_1_ALUT (11,14) -> (11,14)
+Info:                          Sink soc.core.fetchPc_TRELLIS_FF_Q_16_DI_PFUMX_C0_Z_PFUMX_Z_1_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:133.22-133.24
+Info:      logic  0.17  22.43 Source soc.core.fetchPc_TRELLIS_FF_Q_16_DI_PFUMX_C0_Z_PFUMX_Z_1_BLUT_LUT4_Z.OFX
+Info:    routing  0.70  23.13 Net soc.core.exmem_memWrite_LUT4_B_1_Z[5] (11,14) -> (12,16)
+Info:                          Sink soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  23.39 Source soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  23.39 Net soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q_DI_L6MUX21_Z_D1 (12,16) -> (12,16)
+Info:                          Sink soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  23.63 Source soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.37  24.00 Net soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q_DI (12,16) -> (12,16)
+Info:                          Sink soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q.M
+Info:      setup  0.00  24.00 Source soc.lanes_2.0.3_DOB1_TRELLIS_FF_Q.M
+Info: 7.77 ns logic, 16.23 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk_i$TRELLIS_IO_IN':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source uart_rx$tr_io.O
+Info:    routing  1.12  1.12 Net uart_rx$TRELLIS_IO_IN (42,0) -> (42,2)
+Info:                          Sink uart_rx_LUT4_C.C
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:21800.11-21800.18
+Info:      logic  0.24  1.36 Source uart_rx_LUT4_C.F
+Info:    routing  0.13  1.49 Net uart_rx_LUT4_C_Z (42,2) -> (42,2)
+Info:                          Sink soc.rx.rxSync_REG_TRELLIS_FF_Q.DI
+Info:      setup  0.00  1.49 Source soc.rx.rxSync_REG_TRELLIS_FF_Q.DI
+Info: 0.24 ns logic, 1.25 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk_i$TRELLIS_IO_IN' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source led_b_TRELLIS_FF_Q.Q
+Info:    routing  3.39  3.92 Net led_b$TRELLIS_IO_OUT (8,4) -> (53,0)
+Info:                          Sink led_b$tr_io.I
+Info:                          Defined in:
+Info:                               build/IceSugarProTop.v:3805.13-3805.17
+Info: 0.52 ns logic, 3.39 ns routing
+
+Info: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 41.67 MHz (PASS at 25.00 MHz)
+
+Info: Max delay <async>                             -> posedge $glbnet$clk_i$TRELLIS_IO_IN: 1.49 ns
+Info: Max delay posedge $glbnet$clk_i$TRELLIS_IO_IN -> <async>                            : 3.92 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 23 endpoint(s)
+Info:          + represents [1,23) endpoint(s)
+Info: [ 16004,  17157) |*+
+Info: [ 17157,  18310) |*******+
+Info: [ 18310,  19463) |************+
+Info: [ 19463,  20616) |********************+
+Info: [ 20616,  21769) |*******+
+Info: [ 21769,  22922) |**+
+Info: [ 22922,  24075) |*+
+Info: [ 24075,  25228) |*+
+Info: [ 25228,  26381) |*+
+Info: [ 26381,  27534) |+
+Info: [ 27534,  28687) |**+
+Info: [ 28687,  29840) |*****+
+Info: [ 29840,  30993) |*******+
+Info: [ 30993,  32146) |**********+
+Info: [ 32146,  33299) |***********+
+Info: [ 33299,  34452) |************************************************+
+Info: [ 34452,  35605) |************************************************************ 
+Info: [ 35605,  36758) |*******************************************+
+Info: [ 36758,  37911) |*******************************************+
+Info: [ 37911,  39064) |***********+
+
+Info: Program finished normally.

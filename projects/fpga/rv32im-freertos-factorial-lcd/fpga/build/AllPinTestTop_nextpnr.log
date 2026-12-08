@@ -1,0 +1,425 @@
+Info: constraining clock net 'clk_i' to 25.00 MHz
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      5667/24288    23%
+Info:         logic LUTs:   5553/24288    22%
+Info:         carry LUTs:    114/24288     0%
+Info:           RAM LUTs:      0/ 3036     0%
+Info:          RAMW LUTs:      0/ 6072     0%
+
+Info:      Total DFFs:       236/24288     0%
+
+Info: Packing IOs..
+Info: pin 'uart_tx$tr_io' constrained to Bel 'X38/Y0/PIOA'.
+Info: pin 'uart_rx$tr_io' constrained to Bel 'X42/Y0/PIOA'.
+Info: pin 'led_r$tr_io' constrained to Bel 'X49/Y0/PIOA'.
+Info: pin 'led_g$tr_io' constrained to Bel 'X53/Y0/PIOA'.
+Info: pin 'led_b$tr_io' constrained to Bel 'X53/Y0/PIOB'.
+Info: pin 'io_T6$tr_io' constrained to Bel 'X4/Y50/PIOA'.
+Info: pin 'io_T4$tr_io' constrained to Bel 'X0/Y44/PIOB'.
+Info: pin 'io_T3$tr_io' constrained to Bel 'X0/Y41/PIOD'.
+Info: pin 'io_T2$tr_io' constrained to Bel 'X0/Y38/PIOD'.
+Info: pin 'io_R7$tr_io' constrained to Bel 'X6/Y50/PIOA'.
+Info: pin 'io_R6$tr_io' constrained to Bel 'X4/Y50/PIOB'.
+Info: pin 'io_R5$tr_io' constrained to Bel 'X0/Y44/PIOA'.
+Info: pin 'io_R4$tr_io' constrained to Bel 'X0/Y41/PIOC'.
+Info: pin 'io_R3$tr_io' constrained to Bel 'X0/Y41/PIOB'.
+Info: pin 'io_R2$tr_io' constrained to Bel 'X0/Y38/PIOC'.
+Info: pin 'io_R1$tr_io' constrained to Bel 'X0/Y35/PIOB'.
+Info: pin 'io_P7$tr_io' constrained to Bel 'X6/Y50/PIOB'.
+Info: pin 'io_P2$tr_io' constrained to Bel 'X0/Y32/PIOB'.
+Info: pin 'io_P14$tr_io' constrained to Bel 'X72/Y38/PIOB'.
+Info: pin 'io_P13$tr_io' constrained to Bel 'X72/Y41/PIOA'.
+Info: pin 'io_P12$tr_io' constrained to Bel 'X72/Y47/PIOD'.
+Info: pin 'io_P11$tr_io' constrained to Bel 'X72/Y47/PIOC'.
+Info: pin 'io_P1$tr_io' constrained to Bel 'X0/Y35/PIOA'.
+Info: pin 'io_N3$tr_io' constrained to Bel 'X0/Y35/PIOD'.
+Info: pin 'io_N13$tr_io' constrained to Bel 'X72/Y38/PIOA'.
+Info: pin 'io_N12$tr_io' constrained to Bel 'X72/Y44/PIOD'.
+Info: pin 'io_N1$tr_io' constrained to Bel 'X0/Y32/PIOA'.
+Info: pin 'io_M2$tr_io' constrained to Bel 'X0/Y26/PIOD'.
+Info: pin 'io_M13$tr_io' constrained to Bel 'X72/Y35/PIOC'.
+Info: pin 'io_M12$tr_io' constrained to Bel 'X72/Y44/PIOC'.
+Info: pin 'io_M1$tr_io' constrained to Bel 'X0/Y26/PIOC'.
+Info: pin 'io_L2$tr_io' constrained to Bel 'X0/Y26/PIOB'.
+Info: pin 'io_L14$tr_io' constrained to Bel 'X72/Y32/PIOC'.
+Info: pin 'io_L13$tr_io' constrained to Bel 'X72/Y29/PIOC'.
+Info: pin 'io_K4$tr_io' constrained to Bel 'X0/Y29/PIOA'.
+Info: pin 'io_K3$tr_io' constrained to Bel 'X0/Y20/PIOD'.
+Info: pin 'io_K14$tr_io' constrained to Bel 'X72/Y20/PIOD'.
+Info: pin 'io_K13$tr_io' constrained to Bel 'X72/Y29/PIOA'.
+Info: pin 'io_K1$tr_io' constrained to Bel 'X0/Y23/PIOC'.
+Info: pin 'io_J4$tr_io' constrained to Bel 'X0/Y17/PIOC'.
+Info: pin 'io_J3$tr_io' constrained to Bel 'X0/Y20/PIOC'.
+Info: pin 'io_J2$tr_io' constrained to Bel 'X0/Y23/PIOB'.
+Info: pin 'io_J14$tr_io' constrained to Bel 'X72/Y20/PIOC'.
+Info: pin 'io_J13$tr_io' constrained to Bel 'X72/Y17/PIOC'.
+Info: pin 'io_H3$tr_io' constrained to Bel 'X0/Y14/PIOD'.
+Info: pin 'io_H14$tr_io' constrained to Bel 'X72/Y14/PIOD'.
+Info: pin 'io_H13$tr_io' constrained to Bel 'X72/Y17/PIOB'.
+Info: pin 'io_G4$tr_io' constrained to Bel 'X0/Y11/PIOB'.
+Info: pin 'io_G3$tr_io' constrained to Bel 'X0/Y14/PIOC'.
+Info: pin 'io_G2$tr_io' constrained to Bel 'X0/Y14/PIOB'.
+Info: pin 'io_G14$tr_io' constrained to Bel 'X72/Y14/PIOC'.
+Info: pin 'io_G13$tr_io' constrained to Bel 'X72/Y11/PIOB'.
+Info: pin 'io_F4$tr_io' constrained to Bel 'X0/Y8/PIOC'.
+Info: pin 'io_F3$tr_io' constrained to Bel 'X0/Y5/PIOD'.
+Info: pin 'io_F2$tr_io' constrained to Bel 'X0/Y11/PIOC'.
+Info: pin 'io_F14$tr_io' constrained to Bel 'X72/Y5/PIOD'.
+Info: pin 'io_F13$tr_io' constrained to Bel 'X72/Y8/PIOC'.
+Info: pin 'io_E4$tr_io' constrained to Bel 'X9/Y0/PIOA'.
+Info: pin 'io_E3$tr_io' constrained to Bel 'X0/Y5/PIOC'.
+Info: pin 'io_E14$tr_io' constrained to Bel 'X72/Y5/PIOC'.
+Info: pin 'io_E13$tr_io' constrained to Bel 'X62/Y0/PIOB'.
+Info: pin 'io_E12$tr_io' constrained to Bel 'X58/Y0/PIOB'.
+Info: pin 'io_E1$tr_io' constrained to Bel 'X0/Y11/PIOD'.
+Info: pin 'io_D9$tr_io' constrained to Bel 'X40/Y0/PIOA'.
+Info: pin 'io_D8$tr_io' constrained to Bel 'X33/Y0/PIOB'.
+Info: pin 'io_D7$tr_io' constrained to Bel 'X24/Y0/PIOB'.
+Info: pin 'io_D6$tr_io' constrained to Bel 'X20/Y0/PIOB'.
+Info: pin 'io_D5$tr_io' constrained to Bel 'X13/Y0/PIOB'.
+Info: pin 'io_D4$tr_io' constrained to Bel 'X9/Y0/PIOB'.
+Info: pin 'io_D13$tr_io' constrained to Bel 'X62/Y0/PIOA'.
+Info: pin 'io_D12$tr_io' constrained to Bel 'X58/Y0/PIOA'.
+Info: pin 'io_D11$tr_io' constrained to Bel 'X51/Y0/PIOA'.
+Info: pin 'io_D10$tr_io' constrained to Bel 'X47/Y0/PIOA'.
+Info: pin 'io_D1$tr_io' constrained to Bel 'X0/Y8/PIOA'.
+Info: pin 'io_C9$tr_io' constrained to Bel 'X38/Y0/PIOB'.
+Info: pin 'io_C8$tr_io' constrained to Bel 'X35/Y0/PIOA'.
+Info: pin 'io_C7$tr_io' constrained to Bel 'X27/Y0/PIOA'.
+Info: pin 'io_C6$tr_io' constrained to Bel 'X22/Y0/PIOA'.
+Info: pin 'io_C5$tr_io' constrained to Bel 'X15/Y0/PIOA'.
+Info: pin 'io_C4$tr_io' constrained to Bel 'X11/Y0/PIOA'.
+Info: pin 'io_C3$tr_io' constrained to Bel 'X0/Y2/PIOC'.
+Info: pin 'io_C2$tr_io' constrained to Bel 'X0/Y5/PIOB'.
+Info: pin 'io_C13$tr_io' constrained to Bel 'X60/Y0/PIOB'.
+Info: pin 'io_C12$tr_io' constrained to Bel 'X56/Y0/PIOB'.
+Info: pin 'io_C11$tr_io' constrained to Bel 'X49/Y0/PIOB'.
+Info: pin 'io_C10$tr_io' constrained to Bel 'X44/Y0/PIOB'.
+Info: pin 'io_C1$tr_io' constrained to Bel 'X0/Y5/PIOA'.
+Info: pin 'io_B8$tr_io' constrained to Bel 'X35/Y0/PIOB'.
+Info: pin 'io_B7$tr_io' constrained to Bel 'X27/Y0/PIOB'.
+Info: pin 'io_B6$tr_io' constrained to Bel 'X22/Y0/PIOB'.
+Info: pin 'io_B5$tr_io' constrained to Bel 'X15/Y0/PIOB'.
+Info: pin 'io_B4$tr_io' constrained to Bel 'X11/Y0/PIOB'.
+Info: pin 'io_B3$tr_io' constrained to Bel 'X4/Y0/PIOB'.
+Info: pin 'io_B2$tr_io' constrained to Bel 'X0/Y2/PIOB'.
+Info: pin 'io_B1$tr_io' constrained to Bel 'X0/Y2/PIOA'.
+Info: pin 'io_A8$tr_io' constrained to Bel 'X29/Y0/PIOB'.
+Info: pin 'io_A7$tr_io' constrained to Bel 'X29/Y0/PIOA'.
+Info: pin 'io_A6$tr_io' constrained to Bel 'X18/Y0/PIOB'.
+Info: pin 'io_A5$tr_io' constrained to Bel 'X18/Y0/PIOA'.
+Info: pin 'io_A4$tr_io' constrained to Bel 'X6/Y0/PIOB'.
+Info: pin 'io_A3$tr_io' constrained to Bel 'X6/Y0/PIOA'.
+Info: pin 'io_A2$tr_io' constrained to Bel 'X4/Y0/PIOA'.
+Info: pin 'clk_i$tr_io' constrained to Bel 'X0/Y47/PIOC'.
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     208 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk_i$TRELLIS_IO_IN to global network
+Info: Checksum: 0x25422b80
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     103/    197    52%
+Info: 	                DCCA:       1/     56     1%
+Info: 	              DP16KD:       0/     56     0%
+Info: 	          MULT18X18D:       0/     28     0%
+Info: 	              ALU54B:       0/     14     0%
+Info: 	             EHXPLLL:       0/      2     0%
+Info: 	             EXTREFB:       0/      1     0%
+Info: 	                DCUA:       0/      1     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    128     0%
+Info: 	            SIOLOGIC:       0/     69     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/      8     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:     236/  24288     0%
+Info: 	        TRELLIS_COMB:    5705/  24288    23%
+Info: 	        TRELLIS_RAMW:       0/   3036     0%
+
+Info: Placed 103 cells based on constraints.
+Info: Creating initial analytic placement for 2457 cells, random placement wirelen = 122796.
+Info:     at initial placer iter 0, wirelen = 3638
+Info:     at initial placer iter 1, wirelen = 3286
+Info:     at initial placer iter 2, wirelen = 3209
+Info:     at initial placer iter 3, wirelen = 3233
+Info: Running main analytical placer, max placement attempts per cell = 4567753.
+Info:     at iteration #1, type ALL: wirelen solved = 3206, spread = 29314, legal = 29349; time = 0.25s
+Info:     at iteration #2, type ALL: wirelen solved = 5650, spread = 15687, legal = 15996; time = 0.25s
+Info:     at iteration #3, type ALL: wirelen solved = 6079, spread = 16067, legal = 16175; time = 0.23s
+Info:     at iteration #4, type ALL: wirelen solved = 7191, spread = 14661, legal = 14781; time = 0.28s
+Info:     at iteration #5, type ALL: wirelen solved = 7652, spread = 14876, legal = 14994; time = 0.29s
+Info:     at iteration #6, type ALL: wirelen solved = 8240, spread = 13212, legal = 13487; time = 0.23s
+Info:     at iteration #7, type ALL: wirelen solved = 8216, spread = 13499, legal = 13806; time = 0.22s
+Info:     at iteration #8, type ALL: wirelen solved = 8768, spread = 13385, legal = 13647; time = 0.22s
+Info:     at iteration #9, type ALL: wirelen solved = 9096, spread = 13033, legal = 13370; time = 0.24s
+Info:     at iteration #10, type ALL: wirelen solved = 9236, spread = 12976, legal = 13302; time = 0.23s
+Info:     at iteration #11, type ALL: wirelen solved = 9460, spread = 13320, legal = 13602; time = 0.24s
+Info:     at iteration #12, type ALL: wirelen solved = 9987, spread = 12528, legal = 12889; time = 0.23s
+Info:     at iteration #13, type ALL: wirelen solved = 9746, spread = 12446, legal = 12778; time = 0.23s
+Info:     at iteration #14, type ALL: wirelen solved = 9753, spread = 12813, legal = 13178; time = 0.22s
+Info:     at iteration #15, type ALL: wirelen solved = 10170, spread = 12629, legal = 13040; time = 0.24s
+Info:     at iteration #16, type ALL: wirelen solved = 10244, spread = 12883, legal = 13245; time = 0.23s
+Info:     at iteration #17, type ALL: wirelen solved = 10384, spread = 12745, legal = 13075; time = 0.24s
+Info:     at iteration #18, type ALL: wirelen solved = 10497, spread = 12691, legal = 12987; time = 0.23s
+Info: HeAP Placer Time: 5.96s
+Info:   of which solving equations: 4.64s
+Info:   of which spreading cells: 0.33s
+Info:   of which strict legalisation: 0.11s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 4220, wirelen = 12778
+Info:   at iteration #5: temp = 0.000000, timing cost = 5019, wirelen = 11803
+Info:   at iteration #10: temp = 0.000000, timing cost = 4814, wirelen = 11485
+Info:   at iteration #15: temp = 0.000000, timing cost = 4879, wirelen = 11426
+Info:   at iteration #20: temp = 0.000000, timing cost = 4860, wirelen = 11400
+Info:   at iteration #21: temp = 0.000000, timing cost = 4861, wirelen = 11400 
+Info: SA placement time 14.89s
+
+Info: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 46.25 MHz (PASS at 25.00 MHz)
+
+Info: Max delay <async>                             -> posedge $glbnet$clk_i$TRELLIS_IO_IN: 2.88 ns
+Info: Max delay posedge $glbnet$clk_i$TRELLIS_IO_IN -> <async>                            : 9.16 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 18377,  19421) |****************+
+Info: [ 19421,  20465) |***+
+Info: [ 20465,  21509) |****+
+Info: [ 21509,  22553) | 
+Info: [ 22553,  23597) | 
+Info: [ 23597,  24641) | 
+Info: [ 24641,  25685) |***+
+Info: [ 25685,  26729) |***+
+Info: [ 26729,  27773) |*****+
+Info: [ 27773,  28817) |******+
+Info: [ 28817,  29861) |****+
+Info: [ 29861,  30905) |***********+
+Info: [ 30905,  31949) |************************************************************ 
+Info: [ 31949,  32993) |*******************+
+Info: [ 32993,  34037) |******************************************************+
+Info: [ 34037,  35081) |**************************************+
+Info: [ 35081,  36125) |********************************+
+Info: [ 36125,  37169) |*****************+
+Info: [ 37169,  38213) |****************+
+Info: [ 38213,  39257) |****************+
+Info: Checksum: 0x0e604597
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk_i$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 26584 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      455        544 |  455   544 |     26084|       0.57       0.57|
+Info:       2000 |      962       1037 |  507   493 |     25622|       0.37       0.94|
+Info:       3000 |     1433       1566 |  471   529 |     25136|       0.42       1.36|
+Info:       4000 |     1873       2126 |  440   560 |     24646|       0.36       1.72|
+Info:       5000 |     2287       2712 |  414   586 |     24153|       0.33       2.05|
+Info:       6000 |     2725       3274 |  438   562 |     23669|       0.30       2.35|
+Info:       7000 |     3156       3843 |  431   569 |     23186|       0.33       2.68|
+Info:       8000 |     3505       4494 |  349   651 |     22782|       0.30       2.98|
+Info:       9000 |     3952       5047 |  447   553 |     22286|       0.31       3.29|
+Info:      10000 |     4374       5625 |  422   578 |     21768|       0.32       3.61|
+Info:      11000 |     4824       6175 |  450   550 |     21265|       0.33       3.94|
+Info:      12000 |     5265       6734 |  441   559 |     20868|       0.40       4.33|
+Info:      13000 |     5525       7474 |  260   740 |     20801|       0.42       4.75|
+Info:      14000 |     5847       8152 |  322   678 |     20518|       0.34       5.09|
+Info:      15000 |     6265       8734 |  418   582 |     20011|       0.36       5.45|
+Info:      16000 |     6623       9376 |  358   642 |     19628|       0.41       5.86|
+Info:      17000 |     7056       9943 |  433   567 |     19113|       0.41       6.27|
+Info:      18000 |     7427      10572 |  371   629 |     18539|       0.46       6.73|
+Info:      19000 |     7764      11235 |  337   663 |     18054|       0.36       7.09|
+Info:      20000 |     8199      11800 |  435   565 |     17550|       0.38       7.47|
+Info:      21000 |     8624      12375 |  425   575 |     17036|       0.39       7.86|
+Info:      22000 |     8995      13004 |  371   629 |     16608|       0.37       8.23|
+Info:      23000 |     9441      13558 |  446   554 |     16098|       0.38       8.61|
+Info:      24000 |     9817      14182 |  376   624 |     16580|       0.47       9.08|
+Info:      25000 |     9976      15023 |  159   841 |     15973|       0.40       9.48|
+Info:      26000 |    10330      15669 |  354   646 |     15392|       0.46       9.94|
+Info:      27000 |    10688      16311 |  358   642 |     14932|       0.42      10.36|
+Info:      28000 |    11093      16906 |  405   595 |     14367|       0.36      10.72|
+Info:      29000 |    11471      17528 |  378   622 |     13790|       0.34      11.06|
+Info:      30000 |    11884      18115 |  413   587 |     13247|       0.38      11.44|
+Info:      31000 |    12221      18778 |  337   663 |     12994|       0.45      11.89|
+Info:      32000 |    12536      19463 |  315   685 |     12553|       0.33      12.22|
+Info:      33000 |    12932      20067 |  396   604 |     12054|       0.50      12.72|
+Info:      34000 |    13335      20664 |  403   597 |     11560|       0.44      13.16|
+Info:      35000 |    13703      21296 |  368   632 |     11021|       0.60      13.76|
+Info:      36000 |    14059      21940 |  356   644 |     10496|       0.50      14.26|
+Info:      37000 |    14374      22625 |  315   685 |     10112|       0.46      14.72|
+Info:      38000 |    14767      23232 |  393   607 |      9626|       0.38      15.10|
+Info:      39000 |    15130      23869 |  363   637 |      9132|       0.39      15.49|
+Info:      40000 |    15453      24546 |  323   677 |      9376|       0.41      15.90|
+Info:      41000 |    15651      25348 |  198   802 |      8738|       0.37      16.27|
+Info:      42000 |    15912      26087 |  261   739 |      8544|       0.43      16.70|
+Info:      43000 |    16307      26692 |  395   605 |      8134|       0.40      17.10|
+Info:      44000 |    16730      27269 |  423   577 |      7763|       0.46      17.56|
+Info:      45000 |    17177      27820 |  447   551 |      7316|       0.43      17.99|
+Info:      46000 |    17484      28498 |  307   678 |      6982|       0.49      18.48|
+Info:      47000 |    17685      29126 |  201   628 |      6230|       0.27      18.75|
+Info:      48000 |    17835      29696 |  150   570 |      5398|       0.20      18.95|
+Info:      49000 |    18010      30211 |  175   515 |      4613|       0.21      19.17|
+Info:      50000 |    18178      30735 |  168   524 |      3795|       0.21      19.38|
+Info:      51000 |    18357      31277 |  179   542 |      3028|       0.22      19.60|
+Info:      52000 |    18523      32037 |  166   760 |      2759|       0.38      19.98|
+Info:      53000 |    18682      32570 |  159   533 |      1960|       0.24      20.22|
+Info:      54000 |    18892      33172 |  210   602 |      1239|       0.41      20.63|
+Info:      55000 |    18974      33990 |   82   818 |       326|       0.29      20.92|
+Info:      55326 |    18975      34155 |    1   165 |         0|       0.23      21.15|
+Info: Routing complete.
+Info: Router1 time 21.15s
+Info: Checksum: 0x5520045e
+
+Info: Critical path report for clock '$glbnet$clk_i$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source t.ch_lo_lo_lo_lo_lo_lo_lo_709_TRELLIS_FF_Q.Q
+Info:    routing  1.24  1.76 Net t.ch_lo_lo_lo_lo_lo_lo_lo_709[2] (14,21) -> (15,27)
+Info:                          Sink t.ptr_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.B
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.45  2.21 Source t.ptr_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  2.21 Net t.ptr_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (15,27) -> (15,27)
+Info:                          Sink t.ptr_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.40  2.61 Source t.ptr_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.F
+Info:    routing  1.98  4.59 Net t.ch_lo_lo_lo_lo_lo_lo_lo_708_TRELLIS_FF_Q_DI_LUT4_Z_D[1] (15,27) -> (8,12)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_PFUMX_C0_Z_LUT4_Z_1_D_L6MUX21_Z_SD_LUT4_D_Z_PFUMX_BLUT_C0_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  4.82 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_PFUMX_C0_Z_LUT4_Z_1_D_L6MUX21_Z_SD_LUT4_D_Z_PFUMX_BLUT_C0_LUT4_Z.F
+Info:    routing  0.84  5.66 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_Z_1_D_LUT4_C_1_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1_D_LUT4_D_Z_PFUMX_Z_C0[3] (8,12) -> (8,19)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_D_1_C_PFUMX_C0_Z_L6MUX21_D1_Z_PFUMX_Z_ALUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  5.90 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_D_1_C_PFUMX_C0_Z_L6MUX21_D1_Z_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  5.90 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_D_1_C_PFUMX_C0_Z_L6MUX21_D1_Z_PFUMX_Z_ALUT (8,19) -> (8,19)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_D_1_C_PFUMX_C0_Z_L6MUX21_D1_Z_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:133.22-133.24
+Info:      logic  0.17  6.06 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_D_1_C_PFUMX_C0_Z_L6MUX21_D1_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.70  6.76 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_D_1_C_PFUMX_C0_Z_L6MUX21_D1_Z[6] (8,19) -> (9,20)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_C_LUT4_C_Z_LUT4_Z_1_D_LUT4_Z_1_D_LUT4_D_Z_PFUMX_Z_C0_LUT4_Z_D_LUT4_D_Z_PFUMX_C0_Z_L6MUX21_D1_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  7.02 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_C_LUT4_C_Z_LUT4_Z_1_D_LUT4_Z_1_D_LUT4_D_Z_PFUMX_Z_C0_LUT4_Z_D_LUT4_D_Z_PFUMX_C0_Z_L6MUX21_D1_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.06  8.07 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_C_LUT4_C_Z_LUT4_Z_1_D_LUT4_Z_1_D_LUT4_D_Z_PFUMX_Z_C0_LUT4_Z_D_LUT4_D_Z_PFUMX_C0_Z_L6MUX21_D1_Z_LUT4_D_Z_PFUMX_BLUT_Z[4] (9,20) -> (10,24)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  8.33 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  8.33 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1_L6MUX21_Z_D1 (10,24) -> (10,24)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:157.62-157.64
+Info:      logic  0.24  8.57 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  8.57 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1 (10,24) -> (10,24)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  8.81 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_Z_2_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.05  9.86 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_C0[3] (10,24) -> (8,16)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.40  10.26 Source t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.62  10.88 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_Z_B_LUT4_B_Z_L6MUX21_Z_1_D1_PFUMX_Z_C0_LUT4_A_Z_PFUMX_BLUT_Z_LUT4_Z_D_LUT4_D_1_C_LUT4_C_B_LUT4_A_D_LUT4_Z_D_LUT4_C_Z_LUT4_D_Z_LUT4_D_C_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_LUT4_D_Z_PFUMX_ALUT_Z_LUT4_D_Z[6] (8,16) -> (7,16)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  11.14 Source t.tx._shift_T_2_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.52  12.65 Net t.tx._shift_T_2_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_C0[4] (7,16) -> (22,17)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_C_LUT4_C_Z_L6MUX21_SD_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  12.91 Source t.tx._shift_T_2_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_C_LUT4_C_Z_L6MUX21_SD_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  12.91 Net t.tx._shift_T_2_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_C_LUT4_C_Z_L6MUX21_SD_D1 (22,17) -> (22,17)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_C_LUT4_C_Z_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  13.15 Source t.tx._shift_T_2_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_C_LUT4_C_Z_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.66  14.81 Net t.tx._shift_T_2_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_C0[5] (22,17) -> (26,4)
+Info:                          Sink t.tx._shift_T_2_TRELLIS_FF_Q_6_DI_LUT4_Z_C_LUT4_C.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  15.05 Source t.tx._shift_T_2_TRELLIS_FF_Q_6_DI_LUT4_Z_C_LUT4_C.F
+Info:    routing  0.66  15.71 Net t.tx._shift_T_2_TRELLIS_FF_Q_6_DI_LUT4_Z_C_LUT4_C_Z (26,4) -> (26,2)
+Info:                          Sink t.tx.count_TRELLIS_FF_Q_4.LSR
+Info:      setup  0.42  16.13 Source t.tx.count_TRELLIS_FF_Q_4.LSR
+Info: 4.82 ns logic, 11.31 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk_i$TRELLIS_IO_IN':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source uart_rx$tr_io.O
+Info:    routing  1.48  1.48 Net uart_rx$TRELLIS_IO_IN (42,0) -> (30,5)
+Info:                          Sink uart_rx_LUT4_C.C
+Info:                          Defined in:
+Info:                               build/AllPinTestTop.v:4018.11-4018.18
+Info:      logic  0.24  1.71 Source uart_rx_LUT4_C.F
+Info:    routing  0.13  1.84 Net uart_rx_LUT4_C_Z (30,5) -> (30,5)
+Info:                          Sink t.rx.rxSync_REG_TRELLIS_FF_Q.DI
+Info:      setup  0.00  1.84 Source t.rx.rxSync_REG_TRELLIS_FF_Q.DI
+Info: 0.24 ns logic, 1.61 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk_i$TRELLIS_IO_IN' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source led_b_TRELLIS_FF_Q.Q
+Info:    routing  4.83  5.36 Net led_b$TRELLIS_IO_OUT (5,33) -> (53,2)
+Info:                          Sink led_g_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  5.59 Source led_g_LUT4_Z.F
+Info:    routing  0.96  6.56 Net led_g$TRELLIS_IO_OUT (53,2) -> (53,0)
+Info:                          Sink led_g$tr_io.I
+Info:                          Defined in:
+Info:                               build/AllPinTestTop.v:4015.11-4015.16
+Info: 0.76 ns logic, 5.80 ns routing
+
+Info: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 61.98 MHz (PASS at 25.00 MHz)
+
+Info: Max delay <async>                             -> posedge $glbnet$clk_i$TRELLIS_IO_IN: 1.84 ns
+Info: Max delay posedge $glbnet$clk_i$TRELLIS_IO_IN -> <async>                            : 6.56 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 23866,  24626) |*****************+
+Info: [ 24626,  25386) |******+
+Info: [ 25386,  26146) |**+
+Info: [ 26146,  26906) | 
+Info: [ 26906,  27666) |+
+Info: [ 27666,  28426) |***+
+Info: [ 28426,  29186) |***+
+Info: [ 29186,  29946) |****+
+Info: [ 29946,  30706) |***+
+Info: [ 30706,  31466) |*********+
+Info: [ 31466,  32226) |*************+
+Info: [ 32226,  32986) |***************************+
+Info: [ 32986,  33746) |************************************************************ 
+Info: [ 33746,  34506) |**************************************+
+Info: [ 34506,  35266) |**********************************************************+
+Info: [ 35266,  36026) |**************************+
+Info: [ 36026,  36786) |**********************+
+Info: [ 36786,  37546) |*******************+
+Info: [ 37546,  38306) |*******+
+Info: [ 38306,  39066) |*************+
+
+Info: Program finished normally.
